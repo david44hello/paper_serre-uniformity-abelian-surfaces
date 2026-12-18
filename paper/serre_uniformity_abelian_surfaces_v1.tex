@@ -1,0 +1,1208 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Serre's Uniformity Question for Abelian Surfaces}, pdfauthor={Dave Goel}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{corollaryA}{Corollary A$'$}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\F}{\mathbb{F}}
+\providecommand{\Qbar}{\overline{\mathbb{Q}}}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Ad}{Ad}
+\newcommand{\rhobar}{\overline{\rho}}
+\title[Serre's uniformity question for abelian surfaces]{Serre's Uniformity Question for Abelian Surfaces}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G10; Secondary 11F80, 14K15, 11S20}
+\keywords{abelian surfaces, Galois representations, Serre's uniformity question, mod-$\ell$ images, symplectic groups, Breuil--Kisin modules, Bombieri--Lang conjecture, isogeny bounds}
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$First version: December 18, 2026.\footnotemark[1]\quad This version: December 18, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For every $d\ge1$ we prove that there is a constant $B(d)$ such that, for every number field $K$ of degree at most $d$ and every
+abelian surface $A/K$ whose geometric endomorphism ring is $\Z$, the image of the mod-$\ell$ Galois representation of $A$ contains
+$\Sp_4(\F_\ell)$ for every prime $\ell>B(d)$; over $\Q$ it is all of $\GSp_4(\F_\ell)$. This answers in dimension two the analogue of
+Serre's 1972 uniformity question for elliptic curves. We also bound the adelic index uniformly, for any fixed number of pairwise
+geometrically non-isogenous such surfaces, and we answer a question of Ghate and Parent on uniformly large images for abelian varieties
+of $\GL_2$-type. The case of an image in the normalizer of the principal symmetric-cube subgroup is invisible to isogeny methods. We
+exclude it unconditionally and explicitly, for every abelian surface over a field of degree at most $d$ and every
+$\ell>1+2d\,|\GL_4(\F_3)|$, by an integral Breuil--Kisin argument: a Frobenius normalizing a principal $\mathfrak{sl}_2$ would have
+elementary divisors in arithmetic progression, which the Hodge type of an abelian surface forbids. The remaining cases follow from
+height-free bounds for minimal isogeny degrees, which we obtain from R\'emond's work, the deduction of Coleman's endomorphism conjecture
+from the weak Bombieri--Lang conjecture, and the recent proof of the latter.
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (all times UTC).\\
+2026-12-18, 10:20 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25377722}{doi:10.5281/zenodo.25377722} (latest version at \href{https://doi.org/10.5281/zenodo.25377721}{doi:10.5281/zenodo.25377721}); GitHub (tag v1): \url{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces}}
+\setcounter{footnote}{1}
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+\begin{itemize}[leftmargin=1.5em]
+\item For every $d\ge1$ there is a constant $B(d)$ such that, for every number field $K$ of degree at most $d$ and every abelian surface
+  $A/K$ with $\End_{\overline K}(A)=\Z$, the mod-$\ell$ Galois image of $A$ contains $\Sp_4(\F_\ell)$ for all primes $\ell>B(d)$
+  (Theorem~A). This answers, in dimension two, the analogue of Serre's uniformity question (1972).
+\item Over $\Q$ the mod-$\ell$ representation is surjective onto $\GSp_4(\F_\ell)$ for every $\ell>B(1)$ (Corollary~A$'$).
+\item Unconditionally and explicitly: for every abelian surface over a number field of degree at most $d$ (no assumption on its
+  endomorphisms), the mod-$p$ Galois image does not normalize a principal $\mathfrak{sl}_2$ once $p>1+2d\,|\GL_4(\F_3)|$
+  (Corollary~\ref{cor:sym3global}). This removes the symmetric-cube case, the one case invisible to isogeny methods. It follows from a
+  local theorem for semistable abelian surfaces over a $p$-adic field of ramification index $e$ with $p>\max(7,2e+1)$
+  (Theorem~\ref{thm:sym3-local}), proved by an integral Breuil--Kisin tensor-rigidity argument.
+\item Uniformity also holds at all prime powers and across primes simultaneously: for $r$ pairwise geometrically non-isogenous
+  abelian surfaces with geometric endomorphism ring $\Z$ over a field of degree at most $d$, the closed commutator subgroup of the
+  adelic image contains the principal congruence subgroup of level $M(d,r)$ of the product of the integral symplectic groups, where
+  $M(d,r)$ depends only on $d$ and $r$; and the full adelic image has index bounded in terms of $d$ and $r$ alone in the integral
+  similitude group with common multiplier (Theorem~B, \S\ref{sec:adelic}).
+\item For abelian varieties of $\GL_2$-type the same method gives uniformly large images: for a simple non-CM abelian variety $A$ of
+  dimension at most $g$ over a field $K$ of degree at most $d$ such that $\End_K^0(A)=\End_K(A)\otimes\Q$ is a number field of degree
+  $\dim A$, the projective image on $A[\mathfrak p]$ contains $\mathrm{PSL}_2(\F_p)$ for every $\mathfrak p$ above $p>B(d,g)$
+  (Theorem~C, \S\ref{sec:gl2}). Over $\Q$ this answers Question~1.2 of Ghate and Parent \cite{GhateParent}. For $g=1$ it recovers the
+  uniform elliptic result of \cite{Turcas}: since $\SL_2(\F_p)$ is perfect for $p\ge5$, an image whose projectivization contains
+  $\mathrm{PSL}_2(\F_p)$ has commutator subgroup $\SL_2(\F_p)$.
+\item Only the remaining (isogeny-type) cases use the weak Bombieri--Lang conjecture, through Coleman's endomorphism conjecture and
+  R\'emond's height-free isogeny bounds.
+\end{itemize}
+\paragraph{Context.} Serre proved that the mod-$\ell$ representation of a non-CM elliptic curve over a number field is surjective for
+all but finitely many $\ell$, and asked whether, over $\Q$, the exceptional primes are bounded independently of the curve
+\cite{Serre72}. Mazur's theorem on rational isogenies \cite{Mazur78} removes the Borel case, and Bilu--Parent \cite{BiluParent11} the
+split Cartan case for large $\ell$; uniform statements over number fields of bounded degree are now available for elliptic curves under
+the weak Bombieri--Lang conjecture \cite{Turcas}. For abelian surfaces with $\End_{\overline K}(A)=\Z$, Serre's open image theorem
+holds for each fixed $A$; Dieulefait gives explicit tests for the exceptional primes of a given surface \cite{Dieulefait02}, and
+Lombardo an explicit bound in terms of the height of $A$, under additional local hypotheses \cite{Lombardo16}. Lombardo and Verzobio
+relate uniform image bounds to a uniform form of the local-global principle for isogenies, a full solution of which they describe
+as out of reach at present \cite[Remark~2.1 and Conjecture~2.2]{LombardoVerzobio}. Two kinds of
+obstruction arise. Images contained in maximal subgroups of reducible, imprimitive, extension-field or bounded type can be detected
+by isogenies, in the spirit of Masser--W\"ustholz \cite{MasserWustholz93}, and height-free isogeny bounds then make the detection uniform.
+The normalizer of the principal symmetric-cube subgroup is different: it acts absolutely irreducibly with scalar commutant, so no
+isogeny of $A$ or of $A\times A$ sees it. Our main new input is a local argument that excludes this case unconditionally.
+
+\begin{theoremA}
+For every integer $d\ge1$ there is a constant $B(d)$ with the following property. Let $K$ be a number field with $[K:\Q]\le d$ and let
+$A/K$ be an abelian surface with $\End_{\overline K}(A)=\Z$. Then for every prime $\ell>B(d)$,
+\[
+  \rhobar_{A,\ell}(\Gal(\overline K/K))\supseteq \Sp_4(\F_\ell).
+\]
+\end{theoremA}
+\begin{corollaryA}
+If $K=\Q$, then $\rhobar_{A,\ell}(\Gal(\Qbar/\Q))=\GSp_4(\F_\ell)$ for every prime $\ell>B(1)$.
+\end{corollaryA}
+\paragraph{Inputs treated as given.} Theorems~A, B and~C use, in sequence and only in \S\ref{sec:global}, \S\ref{sec:proofA}
+(for the polarization), \S\ref{sec:adelic} and \S\ref{sec:gl2}: the weak
+Bombieri--Lang conjecture in the form proved in \cite[Theorem~C(i) and Theorem~14.1]{OpenAIVojta}; the deduction of Coleman's
+endomorphism conjecture from it \cite[Theorem~1.2]{Goel104}; and R\'emond's height-free bound for minimal isogeny degrees under Coleman's
+conjecture \cite[Theorem~1.1]{Remond}. The exact statements are quoted in \S\ref{ssec:chain}. The local theorem
+(\S\ref{sec:sym3}) and its global corollary use none of these.
+
+\subsection*{Strategy}
+If the image $G$ does not contain $\Sp_4(\F_\ell)$, it lies in one of five classes of maximal subgroups (\S\ref{ssec:maximal}). In four
+of them a subgroup of index at most $3840$ either stabilizes a proper subspace of $A[\ell]$ or commutes with a non-scalar endomorphism
+of $A[\ell]$. The first gives an isogeny of $A$, the second the graph of an endomorphism inside $(A\times A)[\ell]$; in both cases
+R\'emond's height-free bound, applied over the corresponding extension of degree at most $3840$, bounds $\ell$ (\S\ref{sec:global}).
+The fifth class, the normalizer of a principal $\mathfrak{sl}_2$, is excluded locally (\S\ref{sec:sym3}). After passing to
+$L=K_v(A[3])$ for $v\mid\ell$, the abelian surface is semistable and the ramification index of $L$ is at most $d\,|\GL_4(\F_3)|$. A
+Galois image normalizing a principal $\mathfrak{sl}_2$ would give a Frobenius-stable integral copy of $\mathfrak{sl}_2$ in the endomorphisms
+of the mod-$\ell$ Breuil--Kisin module. The Frobenius would then be a scalar times a symmetric cube, so its elementary divisors would be
+in arithmetic progression. The Hodge type of an abelian surface forces them to be $(0,0,e,e)$, which is not.
+
+\section{Inputs and the maximal subgroups of $\GSp_4(\F_\ell)$}\label{sec:inputs}
+
+
+\subsection{The uniformity chain}\label{ssec:chain}
+We use three published or posted results in sequence. We treat all three as given.
+
+\begin{theorem}[{\cite[Theorem~14.1, with \S1.3 for the descent to $K$, and Theorem~C(i)]{OpenAIVojta}}]\label{thm:chain-vojta}
+Let $K$ be a finitely generated field of characteristic zero and let $X/K$ be a geometrically integral projective variety of general
+type. Then the exceptional locus $E(X,\emptyset)$ is a proper closed subset of $X$ (Theorem~14.1), and for every finitely generated
+field extension $K'/K$ the set $(X\smallsetminus E(X,\emptyset))(K')$ is finite (Theorem~C(i), the case $D=\emptyset$).
+\end{theorem}
+
+In particular, if $\dim X>0$ then $X(K)\subseteq E(X,\emptyset)\cup F$ with $F$ finite, and since $E(X,\emptyset)$ is a proper closed subset
+and $F$ is finite, $X(K)$ is not Zariski dense in $X$. This is the weak
+Bombieri--Lang conjecture over number fields, as stated in \cite[Conjecture~1.1]{Goel104}.
+
+\begin{theorem}[{\cite[Theorem~1.2]{Goel104}}]\label{thm:chain-coleman}
+Assume the weak Bombieri--Lang conjecture over number fields. For each pair of positive integers $g$ and $d$, there are only finitely many
+isomorphism classes of rings $\End_{\overline K}(A)$ as $A$ ranges over all abelian varieties of dimension $g$ defined over all number
+fields $K$ with $[K:\Q]\le d$. The same finiteness holds for the rings $\End_K(A)$.
+\end{theorem}
+
+Finitely many isomorphism classes of rings means finitely many discriminants. So Theorem~\ref{thm:chain-coleman} gives R\'emond's
+Conjecture~E \cite[\S1.1]{Remond}. (R\'emond notes after Conjecture~E that bounding the discriminant of $\End_K(A)$ is equivalent to
+finiteness of the rings.) R\'emond's Conjecture~E bounds the discriminant of $\End_K(A)$, the ring of endomorphisms \emph{defined over $K$},
+for $A$ of dimension $g$ over $K$ of degree $d$. Here $d$ is the exact degree; the version for degree $\le d$ follows by taking a maximum.
+
+\begin{theorem}[{\cite[Th\'eor\`eme~1.1]{Remond}}]\label{thm:chain-remond}
+If Conjecture~E holds, then for every pair of positive integers $(d,g)$ there is a real number $c$ such that, if $K$ is a number field
+of degree $d$ and $A$ is an abelian variety of dimension $g$ over $K$, then
+\begin{enumerate}[label=(\arabic*)]
+\item there is an ample symmetric invertible sheaf $L$ on $A$ with $\deg_L A\le c$;
+\item for every abelian variety $A'$ over $K$ that is isogenous to $A$ over $K$, there is a $K$-isogeny $\varphi\colon A\to A'$ with
+  $\deg\varphi\le c$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:isogeny}
+For all positive integers $D'$ and $g$ there is $c(D',g)$ with the following property. Let $K$ be a number field with $[K:\Q]\le D'$,
+let $A/K$ be an abelian variety of dimension $g$, and let $A'/K$ be isogenous to $A$ over $K$. Then there is a $K$-isogeny
+$A\to A'$ of degree at most $c(D',g)$.
+\end{corollary}
+\begin{proof}
+Take $c(D',g)$ to be the maximum of R\'emond's constants for the pairs $(d,g)$, $1\le d\le D'$. The hypothesis of
+Theorem~\ref{thm:chain-remond} holds by Theorems~\ref{thm:chain-vojta} and~\ref{thm:chain-coleman}.
+\end{proof}
+
+\begin{remark}\label{rem:dual}
+Corollary~\ref{cor:isogeny} applies to \emph{every} $A'$ isogenous to $A$ over $K$; no condition is placed on $A'$. In particular it
+applies to $A'=A^\vee$. A polarization over $K$ (which exists because $A$ is projective over $K$) is a $K$-isogeny $A\to A^\vee$.
+So there is a $K$-isogeny $A\to A^\vee$ of degree at most $c(d,2)$, as used at the start of \S\ref{sec:proofA}. Alternatively,
+Theorem~\ref{thm:chain-remond}(1) gives a polarization of bounded degree directly.
+\end{remark}
+
+\subsection{Maximal subgroups of $\GSp_4(\F_\ell)$}\label{ssec:maximal}
+Write $Z=\F_\ell^\times\cdot\mathrm{Id}$ for the scalars, $\mathrm{mult}\colon\GSp_4(\F_\ell)\to\F_\ell^\times$ for the multiplier, and
+$P\colon\GSp_4(\F_\ell)\to\mathrm{PGSp}_4(\F_\ell)$ for the projection. The Aschbacher classes $\mathcal C_1,\mathcal C_2,\mathcal C_3$
+are as in \cite[Definition~3.1]{Lombardo16}:
+\begin{itemize}
+\item $\mathcal C_1$: the stabilizer of a subspace;
+\item $\mathcal C_2$: a group permuting the two summands of a decomposition $\F_\ell^4=V_1\oplus V_2$ into planes;
+\item $\mathcal C_3$: a group acting $\F_{\ell^2}$-semilinearly for an $\F_{\ell^2}$-structure. Its $\F_{\ell^2}$-linear elements form a
+  subgroup of index~$2$.
+\end{itemize}
+
+\begin{theorem}[{\cite[Theorem~3.3]{Lombardo16}, from \cite[Proposition~6.3.13 and Tables~8.12, 8.13]{BHRD13}; originally \cite{Mitchell}}]\label{thm:lombardo}
+Let $\ell>7$ be a prime number. Let $G$ be a maximal proper subgroup of $\GSp_4(\F_\ell)$ not containing $\Sp_4(\F_\ell)$. One of the
+following holds:
+\begin{enumerate}[label=(\arabic*)]
+\item $G$ is of class $\mathcal C_1$;
+\item $G$ is of class $\mathcal C_2$;
+\item $G$ is of class $\mathcal C_3$;
+\item $G$ is of class $\mathcal S$, and is isomorphic to $\GL_2(\F_\ell)$;
+\item the projective image $PG$ of $G$ has order at most $3840$.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}\label{fact:maximal}
+Let $\ell>7$ and let $G\subseteq\GSp_4(\F_\ell)$ be a subgroup with $G\not\supseteq\Sp_4(\F_\ell)$. Put $M=3840$. Then one of the following holds:
+\begin{enumerate}[label=(\roman*)]
+\item $G$ stabilizes a proper nonzero subspace of $\F_\ell^4$;
+\item $G$ has a subgroup of index at most $2$ stabilizing a proper nonzero subspace;
+\item $G$ has a subgroup of index at most $4$ that commutes with a non-scalar $\F_\ell$-linear endomorphism of $\F_\ell^4$;
+\item $G$ normalizes a principal $\mathfrak{sl}_2\subset\mathfrak{sp}_4(\F_\ell)$ (the Lie algebra of $\Sym^3(\SL_2)$);
+\item $|PG|\le M$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First, $ZG\not\supseteq\Sp_4(\F_\ell)$. Indeed, $Z$ is central, so $[ZG,ZG]=[G,G]\subseteq G$. If $ZG\supseteq\Sp_4(\F_\ell)$, then, since
+$\Sp_4(\F_\ell)$ is perfect, $\Sp_4(\F_\ell)\subseteq[ZG,ZG]\subseteq G$, a contradiction. Each of (i)--(v) holds for $G$ as soon as it
+holds for $ZG$: scalars preserve every subspace, commute with every endomorphism and normalize every Lie subalgebra, and $P(ZG)=PG$
+(a subgroup of index $\le k$ in $ZG$ meets $G$ in a subgroup of index $\le k$ in $G$). So we may
+assume $Z\subseteq G$.
+
+\emph{Case A: $\mathrm{mult}(G)\not\subseteq(\F_\ell^\times)^2$.} Let $M_0\supseteq G$ be a maximal proper subgroup. Suppose
+$M_0\supseteq\Sp_4(\F_\ell)$. Then $M_0=\mathrm{mult}^{-1}(H)$ for a proper subgroup $H\subsetneq\F_\ell^\times$ containing
+$\mathrm{mult}(Z)=(\F_\ell^\times)^2$. Hence $H=(\F_\ell^\times)^2$, contradicting the case assumption. So $M_0\not\supseteq\Sp_4(\F_\ell)$, and
+Theorem~\ref{thm:lombardo} applies to $M_0$:
+\begin{itemize}
+\item class $\mathcal C_1$ gives (i);
+\item class $\mathcal C_2$ gives (ii), with the index-$\le2$ subgroup $\{g: gV_1=V_1\}$;
+\item class $\mathcal C_3$ gives (iii): its $\F_{\ell^2}$-linear subgroup has index $2$ and commutes with multiplication by any
+  $\alpha\in\F_{\ell^2}\smallsetminus\F_\ell$, which is not a scalar;
+\item class $\mathcal S\cong\GL_2(\F_\ell)$ gives (iv), by \cite[Remark~3.6]{Lombardo16};
+\item case~(5) gives (v), since $|PG|\le|PM_0|\le3840$.
+\end{itemize}
+
+\emph{Case B: $\mathrm{mult}(G)\subseteq(\F_\ell^\times)^2$.} Then $G\subseteq Z\cdot\Sp_4(\F_\ell)$, so $G=Z\cdot H$ with
+$H=G\cap\Sp_4(\F_\ell)\subsetneq\Sp_4(\F_\ell)$. Each of (i)--(v) for $H$ implies the same for $G=ZH$.
+
+The image of $H$ in $\mathrm{PSp}_4(\F_\ell)$ is proper. Otherwise $\{\pm1\}\cdot H=\Sp_4(\F_\ell)$, and then
+$\Sp_4(\F_\ell)=[\Sp_4(\F_\ell),\Sp_4(\F_\ell)]\subseteq[H,H]\subseteq H$. So the image lies in a maximal subgroup of
+$\mathrm{PSp}_4(\F_\ell)$. Mitchell's classification \cite{Mitchell}, as restated in \cite[\S2.1, p.~4]{Dieulefait02} for odd $\ell$, says
+that such a subgroup, acting on $\mathbb P^3$ with the invariant linear complex given by the symplectic form, is one of the following:
+\begin{enumerate}[label=(\arabic*)]
+\item a group with an invariant point and plane;
+\item a group with an invariant parabolic congruence;
+\item a group with an invariant hyperbolic congruence;
+\item a group with an invariant elliptic congruence;
+\item a group preserving a projective quadric, that is, preserving its defining quadratic form up to a scalar;
+\item a group with an invariant twisted cubic;
+\item a group with a normal elementary abelian subgroup $E$ of order $16$ and quotient $A_5$ or $S_5$;
+\item a group isomorphic to $A_6$, $S_6$ or $A_7$.
+\end{enumerate}
+We translate each case.
+\begin{itemize}
+\item Case (1) fixes a line of $V$, which is (i).
+\item Case (2) fixes a line of the complex \cite[\S3.8]{Dieulefait02}, i.e.\ a totally isotropic plane of $V$, which is (i).
+\item In cases (3) and (4) the congruence consists of the lines meeting two skew axes, defined over $\F_\ell$ in case (3) and conjugate over
+  $\F_{\ell^2}$ in case (4). The subgroup fixing both axes has index at most $2$ \cite[\S3.4]{Dieulefait02}.
+  \begin{itemize}
+  \item In case (3) this subgroup stabilizes a plane of $V$, which is (ii).
+  \item In case (4) let $V\otimes\F_{\ell^2}=P\oplus P^\sigma$ be the decomposition into the two axes, and fix
+    $\alpha\in\F_{\ell^2}\smallsetminus\F_\ell$. The operator acting by $\alpha$ on $P$ and by $\alpha^\sigma$ on $P^\sigma$ is
+    $\sigma$-invariant, so it is defined over $\F_\ell$. It commutes with the subgroup, and it is not a scalar because
+    $\alpha\ne\alpha^\sigma$. This is (iii).
+  \end{itemize}
+\item In case (5) let $Q$ be the Gram matrix of a symmetric bilinear form defining the quadric, and $J$ that of the symplectic form,
+  in a basis of $V$. Every $g$ in the preimage satisfies $g^{\mathsf T}Jg=\mu(g)J$ and $g^{\mathsf T}Qg=\nu(g)Q$ for scalars
+  $\mu(g),\nu(g)\in\F_\ell^\times$.
+  \begin{itemize}
+  \item If $Q$ is degenerate, its radical is a proper nonzero stable subspace, which is (i).
+  \item If $Q$ is nondegenerate, put $T=J^{-1}Q$. From $g^{-1}J^{-1}=\mu(g)^{-1}J^{-1}g^{\mathsf T}$ we get
+    $g^{-1}Tg=(\nu(g)/\mu(g))\,T$. Taking determinants gives $(\nu/\mu)^4=1$, since $\det T\ne0$. So $g\mapsto\nu(g)/\mu(g)$ is a
+    homomorphism to $\mu_4(\F_\ell)$, and its kernel has index at most $4$ and commutes with $T$.
+  \item $T$ is not a scalar: $T=\lambda I$ would give $Q=\lambda J$, a form that is both symmetric and alternating, hence $0$ (as
+    $\ell\ne2$). This is (iii).
+  \end{itemize}
+\item In case (6) the twisted cubic is the image of $\mathbb P^1$ under $\Sym^3$. Its stabilizer is the image of $\GL_2$ under $\Sym^3$
+  (times scalars), which normalizes the principal $\mathfrak{sl}_2$. This is (iv).
+\item In cases (7) and (8) the projective image has order at most $\max(16\cdot120,\,2520)=2520\le3840$, which is (v).
+\end{itemize}
+So $H$, and hence $G=ZH$, satisfies one of (i)--(v) with $M=3840$. (The index in (ii) is at most $2$ and in (iii) at most $4$.) For a
+modern restatement of the list of maximal subgroups of $\Sp_4(\F_\ell)$, $\ell>7$, see also \cite[Remark~3.5 and Table~2, p.~13]{LombardoVerzobio}.
+\end{proof}
+
+\section{The global step}\label{sec:global}
+In this section $K$ is a number field with $[K:\Q]\le d$ and $A/K$ is an abelian surface with $\End_{\overline K}(A)=\Z$. For a finite
+extension $K'/K$ we have $\End_{K'}(A)=\Z$ and $\End_{K'}(A^2)=M_2(\Z)$. For a prime $\ell$ let $G'=\rhobar_{A,\ell}(G_{K'})$ act on
+$V=A[\ell]\cong\F_\ell^4$.
+
+\begin{lemma}[Subspace trick]\label{lem:subspace}
+Let $[K':\Q]\le D'$. If $\ell>c(D',2)$, then $G'$ stabilizes no subspace $0\ne W\subsetneq V$.
+\end{lemma}
+\begin{proof}
+Suppose $W$ is $G'$-stable of dimension $k\in\{1,2,3\}$. Then $W$ is a finite $K'$-subgroup scheme of $A$, and $\pi\colon A\to A''=A/W$
+is a $K'$-isogeny of degree $\ell^k$. By Corollary~\ref{cor:isogeny} applied to $A''$ (and $A$, which is isogenous to it), there is a
+$K'$-isogeny $\psi\colon A''\to A$ with $\deg\psi\le c(D',2)$. Then $\psi\circ\pi\in\End_{K'}(A)=\Z$ is an isogeny, so
+$\psi\circ\pi=[n]$ with $n\ne0$. Its kernel $A[n]$ contains $W$, a nonzero group killed by $\ell$, so $\ell\mid n$ and
+$\deg[n]=n^4\ge\ell^4$. But $\deg(\psi\circ\pi)\le c(D',2)\,\ell^k\le c(D',2)\,\ell^3$. Hence $\ell\le c(D',2)$.
+\end{proof}
+
+\begin{lemma}[Graph trick]\label{lem:graph}
+Let $[K':\Q]\le D'$. If $\ell^4>c(D',4)$, then every $\F_\ell$-linear endomorphism of $V$ commuting with $G'$ is a scalar.
+\end{lemma}
+\begin{proof}
+Let $f\colon V\to V$ be $\F_\ell$-linear and $G'$-equivariant. Its graph $\Gamma_f=\{(x,f(x)):x\in V\}\subseteq V\oplus V=A^2[\ell]$ is a
+$G'$-stable subgroup of order $\ell^4$. So $\pi\colon A^2\to B=A^2/\Gamma_f$ is a $K'$-isogeny of degree $\ell^4$. By
+Corollary~\ref{cor:isogeny} for $g=4$ there is a $K'$-isogeny $\psi\colon B\to A^2$ with $\deg\psi\le c(D',4)$. Then
+$m=\psi\circ\pi\in\End_{K'}(A^2)=M_2(\Z)$, say $m=\begin{pmatrix}a&b\\ c&e\end{pmatrix}$, kills $\Gamma_f$. Thus $ax+bf(x)=0$ and
+$cx+ef(x)=0$ for all $x\in V$.
+
+Suppose $\ell\nmid b$. Then $f=-b^{-1}a$ on $V$, which is a scalar. Suppose instead $\ell\mid b$. Then $ax=0$ on $V$, so $\ell\mid a$.
+Likewise, either $f$ is a scalar or $\ell\mid c$ and $\ell\mid e$.
+
+So if $f$ is not a scalar, then $m=\ell m'$ with $m'\in M_2(\Z)$ an isogeny, and $\deg m=\deg([\ell]_{A^2})\deg m'\ge\ell^8$. But
+$\deg m=\deg\psi\cdot\ell^4\le c(D',4)\,\ell^4$. This contradicts $\ell^4>c(D',4)$.
+\end{proof}
+
+\begin{proposition}\label{prop:global}
+For all positive integers $d$ and $D$ put
+\[B_1(d,D)=\max\bigl(c(dD,2),\ c(dD,4)^{1/4}\bigr).\]
+Let $[K:\Q]\le d$, let $A/K$ be an abelian surface with $\End_{\overline K}(A)=\Z$, and let $K'/K$ be an extension with $[K':K]\le D$.
+Then for every prime $\ell>B_1(d,D)$ the group $\rhobar_{A,\ell}(G_{K'})$ acts irreducibly on $A[\ell]$ with commutant $\F_\ell$.
+Hence it acts absolutely irreducibly.
+\end{proposition}
+\begin{proof}
+Apply Lemmas~\ref{lem:subspace} and~\ref{lem:graph} with $D'=dD\ge[K':\Q]$. An irreducible $\F_\ell[G']$-module $V$ has commutant a
+finite division algebra over $\F_\ell$, which is a field $\F_{\ell^k}$ (Wedderburn). The commutant is $\F_\ell$ exactly when $V$ is
+absolutely irreducible.
+\end{proof}
+
+\begin{remark}
+In \S\ref{sec:proofA} we take $D=\max(4,M)=3840$ and $B_1(d)=B_1(d,3840)$. The constants $c(\cdot,\cdot)$, and so $B_1$, are not
+effective. They depend on the chain Theorem~\ref{thm:chain-vojta}~$\Rightarrow$~Theorem~\ref{thm:chain-coleman}~$\Rightarrow$~Theorem~\ref{thm:chain-remond}.
+The chain is used only here, in the polarization bound of \S\ref{sec:proofA}, and in \S\ref{sec:adelic} and \S\ref{sec:gl2}; the local
+obstruction of \S\ref{sec:sym3} does not use it.
+\end{remark}
+
+\section{A local obstruction to the symmetric cube}\label{sec:sym3}
+\begingroup
+\newcommand{\locEnd}{\operatorname{End}}
+\newcommand{\locGL}{\operatorname{GL}}
+\newcommand{\locSym}{\operatorname{Sym}}
+\newcommand{\locAd}{\operatorname{Ad}}
+\newcommand{\locad}{\operatorname{ad}}
+\newcommand{\locTr}{\operatorname{tr}}
+\newcommand{\locS}{\mathfrak S}
+\newcommand{\loch}{\mathfrak h}
+\newcommand{\locp}{\varphi}
+
+A principal $\mathfrak{sl}_2$ on a four-dimensional space is a Lie
+subalgebra of its endomorphisms which in some basis is the image of
+$\mathfrak{sl}_2$ on binary cubics. We allow the basis and the algebra
+to be defined over an algebraic closure. The hypothesis below is that
+the given matrices preserve this \emph{same} subalgebra by conjugation.
+It holds for the symmetric cube of any two-dimensional representation,
+also after a scalar twist, and more generally for the algebraic normalizer.
+
+\begin{theorem}\label{thm:sym3-local}
+Let $L/\mathbb Q_p$ be finite of absolute ramification index $e$, let
+$A/L$ be a semistable abelian surface, and suppose
+$p>\max\{7,2e+1\}$. Then the action on $A[p](\overline L)$ does not
+normalize a principal $\mathfrak{sl}_2$. The conclusion holds even
+upon restriction to $G_{L_\infty}$, where $L_\infty$ is obtained by
+adjoining a compatible system of $p$-power roots of a uniformizer of $L$.
+\end{theorem}
+
+This also excludes the inverse image of the normalizer of the finite
+projective symmetric cube of $\operatorname{PSL}_2(\mathbb F_p)$.
+Indeed each order-$p$ element of this projective simple group
+has a unique unipotent representative. In the symmetric
+cube this is the exponential of the image of a nilpotent element of
+$\mathfrak{sl}_2$, by the binomial formula. Exponential and logarithm
+here are the usual polynomials truncated after degree three. The
+logarithms span the principal algebra, since the upper and lower
+elementary nilpotents and a conjugate of one by the opposite root
+subgroup span $\mathfrak{sl}_2$. Projective normalization thus gives
+normalization of the Lie algebra.
+
+The proof compares two restrictions on one matrix. The height-one
+lattice gives elementary divisors with exponents $0,0,e,e$.
+A projector defined by the putative principal algebra would force
+the exponents to be in arithmetic progression. We work throughout
+with the full residual representation. In particular we do not
+semisimplify the action of inertia.
+
+\subsection{The lattice and its generic fibre}
+Write $k$ for the residue field of $L$, $\locS=W(k)[[u]]$,
+$E(u)$ for the Eisenstein polynomial of the chosen uniformizer, and
+$R=k[[u]]$, $F=k((u))$. The endomorphism $\locp$ acts on coefficients
+by Witt Frobenius or its reduction and sends $u$ to $u^p$.
+
+\begin{lemma}\label{lem:sym3coker}
+Let $\widetilde B$ be an $m$ by $m$ matrix over $\locS$ whose
+cokernel $Q$ is killed by $E$. Then $\det\widetilde B$ is a unit
+times $E^r$ for some $0\le r\le m$, and $Q$ is free of rank $r$
+over $\locS/(E)$. In particular the Smith exponents modulo $p$
+consist of $m-r$ zeros and $r$ copies of $e$.
+\end{lemma}
+\begin{proof}
+Lifting the columns of $E I_m$ gives an integral matrix $C$ with
+$\widetilde B C=E I_m$. The determinant claim follows since $E$
+generates a prime ideal. For $Q\ne0$ its free resolution of length one
+over the regular local ring $\locS$ gives depth one by
+Auslander--Buchsbaum. Thus it has no nonzero finite-length submodule,
+so is torsion-free over the discrete valuation ring
+$\locS/(E)=\mathcal O_L$. Equivalently, reduction of the presentation
+modulo $p$ gives $Q[p]=0$, since $\det(\widetilde B\bmod p)$ is a unit
+times $u^{er}$ and hence nonzero. Freeness follows, and localization
+at $(E)$ gives the rank by the determinant valuation. This includes
+the trivial case $Q=0$. Reducing the cokernel gives $(R/u^eR)^r$.
+\end{proof}
+
+\begin{lemma}\label{lem:sym3smith}
+Under the hypotheses on $A,L,p$ in Theorem~\ref{thm:sym3-local},
+there is a matrix $B\in M_4(R)\cap\locGL_4(F)$ with Smith exponents
+$0,0,e,e$ and an isomorphism over $F^{\rm sep}$
+\[
+ (F^{\rm sep})^4 \ \longrightarrow\
+ A[p](\overline L)^\vee\otimes_{\mathbb F_p} F^{\rm sep}
+\]
+intertwining $B\locp$ with scalar Frobenius and the scalar
+$G_{L_\infty}$-action on the left with the diagonal action on the right.
+Here the action on $F^{\rm sep}$ comes from the field of norms.
+\end{lemma}
+
+\begin{proof}
+Use the convention in which $\mathbb Q_p(1)$ has Hodge--Tate weight
+one. The rational Tate module is semistable with weights in $[0,1]$
+by semistable comparison for abelian varieties
+\cite[Example~3.4, p.~54]{Gunton}. This includes mixed and toric
+reduction. By Kisin's theorem in the form of
+\cite[Theorem~2.1.1 and Remark~2.1.2(1), p.~4]{LiuKisin},
+there is a free rank-four $\locS$-module $\mathfrak M$ of height at
+most one with
+\[
+ T_p A|_{G_{L_\infty}} \simeq
+ T_{\locS}(\mathfrak M)
+ =\operatorname{Hom}_{\locS,\locp}(\mathfrak M,\locS^{\rm ur}).
+\]
+The remark allows the prescribed lattice. Equivalently use both
+parts of \cite[Theorem~2.3.1, p.~6]{LiuKisin}. Let $\widetilde B$
+be the matrix of the linearization
+$\locp^*\mathfrak M\to\mathfrak M$. Height at most one means that
+its cokernel is killed by $E$. Put $B=\widetilde B\bmod p$ and
+take $r$ as in Lemma~\ref{lem:sym3coker}, so that
+$\operatorname{coker} B\simeq (R/u^eR)^r$.
+
+We spell out the comparison modulo $p$ to keep track of the lattice
+and the dual. In \cite[\S2.1, p.~3]{LiuKisin}, $\locS^{\rm ur}$ is
+the intersection of the completed unramified integer ring
+$\widehat{\mathcal O^{\rm ur}_{\mathcal E}}$ with the Witt vectors
+of the valuation ring of the tilt, inside the Witt vectors of its
+fraction field. Here $\mathcal O_{\mathcal E}$ is the $p$-adic
+completion of $\locS[1/u]$. Its completed unramified integer ring has
+residue field $F^{\rm sep}$. An element of the intersection reducing to
+zero in $F^{\rm sep}$ can be divided by $p$ in both rings, as is seen
+in the Witt ring by the vanishing of the first coordinate. Consequently
+reduction of the forms above gives an injection modulo $p$ into the
+space of solution rows $c$ over $F^{\rm sep}$ of
+$\locp(c)=cB$. The action on this separable closure identifies
+$G_{L_\infty}$ with $\operatorname{Gal}(F^{\rm sep}/F)$ by the
+field-of-norms theorem, as in Fontaine's equivalence
+\cite[Proposition~4.1.5 and proof, p.~10]{Bartlett}. The setup there
+allows arbitrary $e$ \cite[\S1.1, p.~3]{Bartlett}.
+
+Put the reductions of a basis of forms in the rows of $C$. Any shortest
+linear dependence of the rows over $F^{\rm sep}$, normalized to have a
+coefficient one, would after Frobenius and cancellation of $B$ give
+the same normalized dependence. Its coefficients would belong to
+$\mathbb F_p$, contradicting injectivity. Thus $C$ is invertible.
+Evaluation in this basis gives the asserted equivariant isomorphism,
+with $\locp(C)=CB$. In particular it transports tensor constructions
+by ordinary change of basis.
+
+Finally the determinant character on $T_p A$ is the square of the
+cyclotomic character, by a polarization over $L$ on the rational Tate
+module. The assertion on the determinant of the lattice follows without
+any restriction on the degree of this polarization. The rank-one Kisin
+module for the cyclotomic character has Frobenius $E(u)/c_0$ with
+$pc_0=E(0)$ \cite[before Lemma~3.1.2, p.~7, and Example~3.2.3,
+p.~13]{LiuKisin}. Let $z\ne0$ be the corresponding reduced solution.
+The two scalars $\det C$ and $z^2$ transform under the same character,
+so $a=(\det C)/z^2$ belongs to $F^\times$. Taking valuations in their
+Frobenius equations gives
+\[
+ (p-1)v_u(a)=(r-2)e .
+\]
+Since $|(r-2)e|\le 2e<p-1$, we have $r=2$, as required.
+\end{proof}
+
+\subsection{An integral principal algebra}
+\begin{lemma}\label{lem:sym3integral}
+Let $R'=\overline k[[u]]$, $F'=\overline k((u))$, $p>7$.
+Suppose $\loch\subset M_4(R')$ is a rank-three direct summand with
+perfect trace pairing, and is a principal $\mathfrak{sl}_2$ after
+extension to an algebraic closure of $F'$. Then a change of basis
+over $R'$ identifies $\loch$ with the standard principal algebra.
+\end{lemma}
+\begin{proof}
+Saturation gives closure under the bracket. Write
+$q(X)=\locTr(X^2)/20$ on $\loch$. The characteristic polynomials on
+the four-dimensional representation and on the three-dimensional
+adjoint representation are respectively
+\[
+ (t^2-q(X))(t^2-9q(X)),\qquad t(t^2-4q(X)).
+\]
+They have these forms on the generic fibre by evaluating on the dense
+set of semisimple elements with distinct eigenvalues in the two-dimensional
+model. The identities therefore hold over $R'$.
+
+Perfection and polarization modulo $u$ supply an element with $q$ a
+unit. Its value has a square root by Hensel's lemma, so we may take
+$H$ with $q(H)=1$. In each characteristic polynomial the roots are
+pairwise distinct modulo $u$. Interpolation gives free rank-one weight
+summands over $R'$ in both representations. In $\loch$ the zero line is
+generated by $H$, since $\locTr(H^2)=20$ is a unit. Choose generators
+$X,Y$ of the adjoint weight lines $2,-2$. Invariance and perfection
+give $\locTr(XY)\in (R')^\times$, and
+$\locTr(H[X,Y])=2\locTr(XY)$. Hence $[X,Y]$ generates the zero line.
+Rescale $Y$ so that $[X,Y]=H$.
+
+Take a generator $v$ of the weight-three line of $H$ in $(R')^4$.
+Then $Xv=0$, and the bracket relations give
+\[
+ XY^jv=j(4-j)Y^{j-1}v\qquad(1\le j\le3).
+\]
+The coefficients $3,4,3$ are units. Therefore
+$v,Yv,Y^2v,Y^3v$ generate the four weight lines. Also $Y^4v=0$ by
+weights. This is precisely the lowering basis of the symmetric cube,
+which differs from the monomial basis by unit factors.
+\end{proof}
+
+\subsection{Transport of the projector}
+\begin{proof}[Proof of Theorem~\ref{thm:sym3-local}]
+First assume the principal algebra is defined over $\mathbb F_p$.
+On the dual representation take its negative transpose, again
+principal since the dual of the standard two-dimensional
+$\mathfrak{sl}_2$-module is isomorphic to itself. Let $P$ be the
+orthogonal projector onto this algebra for the pairing
+$(X,Y)\mapsto\locTr(XY)$. Indeed, for the standard triple the
+nonzero pairings are $\locTr(H^2)=20$ and
+$\locTr(XY)=\locTr(YX)=10$. The projector is invariant under the
+given group by invariance of trace.
+
+Transport $P$ to the left side of Lemma~\ref{lem:sym3smith}, writing
+$P$ also for the transported endomorphism of the matrix space.
+Galois equivariance places its entries in $F$. With
+$D=\locAd(B)$ acting by conjugation on matrices, Frobenius
+equivariance gives $PD=D\locp(P)$. Both $D$ and $D^{-1}$ have
+entries of valuation at least $-e$, since $B$ is integral and
+$u^eB^{-1}$ is integral. If $b$ is the smallest valuation of an
+entry of $P$, then
+\[
+ \locp(P)=D^{-1}PD,\qquad pb\ge b-2e .
+\]
+The integer $b$ is nonnegative because $p-1>2e$. Thus $P$ is an
+integral self-adjoint idempotent. Its image in $M_4(R)$ is an
+orthogonal summand with perfect trace pairing.
+
+Extend to $R'$ and let $U\in\locGL_4(R')$ identify the standard
+principal algebra with that image, by Lemma~\ref{lem:sym3integral}.
+Now $B'=U^{-1}B\locp(U)$ normalizes the standard algebra over $F'$
+because $D$ carries the span of the Frobenius transform of the
+image to the image. The two basis changes preserve Smith exponents.
+
+Every automorphism of split $\mathfrak{sl}_2$ over $F'$ comes from
+$\locGL_2(F')$. This is the split $\operatorname{PGL}_2$ description
+together with Hilbert's Theorem 90, and here is a direct proof over
+the field itself. The image of the standard diagonal generator
+has adjoint eigenvalues $0,2,-2$, hence eigenvalues $1,-1$ in the
+two-dimensional model. After diagonalizing it, the two root lines
+are scaled reciprocally, which diagonal conjugation realizes.
+Removing the corresponding symmetric cube from $B'$ leaves a matrix
+commuting with the weight lines and the lowering operator, hence a
+scalar. Write $B'=c\,\locSym^3(g)$ for $g\in\locGL_2(F')$.
+If $g$ has Smith exponents $a_1\le a_2$, its symmetric cube has exponents
+\[
+ 3a_1,\quad 2a_1+a_2,\quad a_1+2a_2,\quad 3a_2.
+\]
+Indeed the invertible integral row and column operations on $g$
+remain invertible integral operations on its symmetric cube.
+Adding $v_u(c)$ to the list cannot give $0,0,e,e$.
+
+If the algebra is only defined over a finite coefficient extension
+$k_1/\mathbb F_p$, perform the transport over $F\otimes_{\mathbb F_p}k_1$,
+a product of unramified Laurent series fields. The Galois action is
+on the first tensor factor, and Frobenius is $\locp\otimes 1$.
+After extension of the residue field to $\overline k$, the factors are
+indexed by the embeddings of $k_1$ into $\overline k$. Frobenius
+permutes them and multiplies valuations by $p$, so the same minimum
+over all components gives integrality. Choose the bases $U$ separately
+in the components. On each arrow of Frobenius the source and target
+bases both identify the relevant algebra with the constant principal
+model. The same normalizer calculation applies to each matrix, giving
+the contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:sym3global}
+Let $[K:\mathbb Q]\le d$ and let $A/K$ be an abelian surface.
+For $p>1+2d\,|\locGL_4(\mathbb F_3)|$ its residual image cannot
+normalize a principal $\mathfrak{sl}_2$.
+\end{corollary}
+\begin{proof}
+At a place $v\mid p$ take $L=K_v(A[3])$. Raynaud's semistable
+reduction criterion \cite[Theorem~3.5, p.~406]{SilverbergZarhin} (see also \cite[Expos\'e~IX, Proposition~4.7]{SGA7})
+applies as $p\ne3$. The absolute ramification index of $L$ is at most
+$[K_v:\mathbb Q_p]\,|\locGL_4(\mathbb F_3)|$.
+Restricting preserves the putative invariant algebra, contradicting
+Theorem~\ref{thm:sym3-local}.
+\end{proof}
+
+\begin{remark}
+The conclusion already holds for $p>1+207360d$. Indeed
+$[K_v(A[3]):K_v]\le|\operatorname{GSp}_4(\mathbb F_3)|=103680$
+even without a polarization of degree prime to three. Divide the
+alternating pairing of a polarization on $T_3 A$ by the largest power
+of three dividing all its entries. The primitive integral pairing
+still has cyclotomic multiplier. If its reduction has rank four the
+claim follows directly. Otherwise it has rank two, with stable radical
+of dimension two. On the quotient the determinant is the multiplier,
+and hence the determinant on the radical is also the multiplier,
+since the total determinant is its square. Counting the diagonal
+blocks of prescribed determinant and the off-diagonal block gives
+at most $2\cdot|\operatorname{SL}_2(\mathbb F_3)|^2\cdot3^4
+=93312$ possibilities.
+\end{remark}
+\endgroup
+
+\section{Proof of Theorem A}\label{sec:proofA}
+
+Throughout, $V=A[\ell]$ with its $\F_\ell$-linear action of $G_K=\Gal(\overline K/K)$, and $G=\rhobar_{A,\ell}(G_K)\subseteq\GSp(V)$ for
+the Weil pairing attached to a polarization of degree prime to $\ell$, which exists for $\ell$ large by the following remark.
+Since $\End_{\overline K}(A)=\Z$, the N\'eron--Severi group of $A_{\overline K}$ has rank one, so $\mathrm{Hom}_{\overline K}(A,A^\vee)=\Z\lambda_0$
+for a primitive polarization $\lambda_0$, which is Galois-invariant (Galois preserves ampleness) and hence defined over $K$. By the
+height-free isogeny bound (\S\ref{sec:inputs}) there is a $K$-isogeny $A\to A^\vee$ of degree at most $c(d,2)$; it equals $n\lambda_0$, so
+$\deg\lambda_0\le c(d,2)$. For $\ell>c(d,2)$ the pairing $e_{\lambda_0}$ on $A[\ell]$ is perfect and $G\subseteq\GSp(V,e_{\lambda_0})$.
+(R\'emond's Theorem~1.1(2) covers every $A'$ isogenous to $A$ over $K$, in particular $A'=A^\vee$; see Remark~\ref{rem:dual}.)
+For a finite extension $K'/K$ write $G_{K'}$ for the corresponding open subgroup and $G'=\rhobar_{A,\ell}(G_{K'})$.
+
+\paragraph{Step 1: the bounded-index reductions.}
+Let $\ell>7$ and suppose $G\not\supseteq\Sp_4(\F_\ell)$. By the classification of maximal subgroups (Lemma~\ref{fact:maximal}) one of the
+following holds:
+\begin{enumerate}[label=(\roman*)]
+\item $G$ stabilizes a proper nonzero subspace of $V$;
+\item $G$ has a subgroup of index at most $2$ stabilizing a proper nonzero subspace (imprimitive classes);
+\item $G$ has a subgroup of index at most $4$ that commutes with a non-scalar $\F_\ell$-linear endomorphism of $V$ (extension-field
+  classes, and the classes preserving a quadric up to scalars, via $T=J^{-1}Q$);
+\item $G$ normalizes a principal $\mathfrak{sl}_2\subset\mathfrak{sp}(V\otimes\overline{\F}_\ell)$ (the symmetric-cube class);
+\item the image of $G$ in $\mathrm{PGSp}(V)$ has order at most an absolute constant $M$; then $G\cap\F_\ell^\times$ has index at most
+  $M$ and acts by scalars.
+\end{enumerate}
+In cases (i), (ii), (iii) and (v) there is an extension $K'/K$ with $[K':K]\le D:=\max(4,M)$ such that $G'$ either stabilizes a proper
+nonzero subspace of $V$ or commutes with a non-scalar $\F_\ell$-linear endomorphism of $V$; by \cite[Theorem~3.3(5)]{Lombardo16} one may
+take $M=3840$, so $D=3840$. (In case (v) take $K'$ to be the fixed field
+of the kernel of $G\to\mathrm{PGSp}(V)$; this uses the bounded extension and not inertia, since inertia may act through scalars.)
+
+\paragraph{Step 2: the global step excludes (i), (ii), (iii), (v).}
+By Proposition~\ref{prop:global}, applied to all extensions $K'/K$ of degree at most $D$, there is $B_1(d)$ such that for $\ell>B_1(d)$
+every such $G'$ acts irreducibly on $V$ with commutant $\F_\ell$. Hence for $\ell>B_1(d)$ only case (iv) remains.
+
+\paragraph{Step 3: the local step excludes (iv).}
+For $\ell>1+2d\,|\GL_4(\F_3)|$, Corollary~\ref{cor:sym3global} (applied with $p=\ell$; it rests on
+Theorem~\ref{thm:sym3-local} over $L=K_v(A[3])$, $v\mid\ell$) shows that $G$ does not normalize a principal $\mathfrak{sl}_2$. This step
+is unconditional.
+
+\paragraph{Conclusion.} With $B(d)=\max\bigl(B_1(d),\,1+2d\,|\GL_4(\F_3)|,\,c(d,2)\bigr)$ we get $G\supseteq\Sp_4(\F_\ell)$ for every $\ell>B(d)$.
+For $K=\Q$ the multiplier of $\rhobar_{A,\ell}$ is the mod-$\ell$ cyclotomic character, which is surjective onto $\F_\ell^\times$; hence
+$G=\GSp_4(\F_\ell)$, which is Corollary~A$'$. \qed
+
+\begin{remark}
+The constant $B(d)$ is ineffective only through $B_1(d)$, which comes from R\'emond's height-free isogeny bound and hence from the
+weak Bombieri--Lang input. The local Step~3 is explicit and unconditional: it needs only $\ell>1+2d\,|\GL_4(\F_3)|$, since
+$[K_v(A[3]):K_v]\le|\GL_4(\F_3)|$ (no polarization at $3$ is needed).
+\end{remark}
+
+\section{Uniformity at prime powers and independence of the primes}\label{sec:adelic}
+\begingroup
+\newcommand{\adS}{\mathcal S}
+\newcommand{\adG}{\mathcal G}
+\newcommand{\ads}{\mathfrak s}
+\newcommand{\adSp}{\operatorname{Sp}}
+\newcommand{\adGSp}{\operatorname{GSp}}
+\newcommand{\adGL}{\operatorname{GL}}
+\newcommand{\adHom}{\operatorname{Hom}}
+\newcommand{\adEnd}{\operatorname{End}}
+\newcommand{\adGal}{\operatorname{Gal}}
+\newcommand{\adLie}{\operatorname{Lie}}
+\newcommand{\adPSp}{\operatorname{PSp}}
+\newcommand{\adPGSp}{\operatorname{PGSp}}
+\newcommand{\adSl}{\operatorname{SL}}
+\newcommand{\adF}{\mathbb F}
+\newcommand{\adZ}{\mathbb Z}
+\newcommand{\adQ}{\mathbb Q}
+\newcommand{\adL}{\mathcal L}
+
+Let $A_1,\ldots,A_r$ be abelian surfaces over $K$, pairwise
+\emph{geometrically nonisogenous}, each with geometric endomorphism
+ring $\adEnd_{\overline K}(A_i)=\adZ$. The geometric qualifier is
+essential: a quadratic twist can give the same action on commutators.
+Use the bounded-degree polarizations
+of Section~\ref{sec:proofA}. Write $T_{i,\ell}=T_\ell A_i$ and
+$V_{i,\ell}=T_{i,\ell}\otimes\adQ_\ell$. In each $V_{i,\ell}$ use the
+alternating form from the polarization after choosing a generator of
+$\adZ_\ell(1)$. Set
+\[
+ \adS_\ell=\prod_i
+ \big(\adSp(V_{i,\ell})\cap\adGL(T_{i,\ell})\big),\qquad
+ \adS=\prod_\ell\adS_\ell .
+\]
+Let $\adS_\ell(n)$ be the kernel modulo $\ell^n$, with
+$\adS_\ell(0)=\adS_\ell$. Define $\adG$ by replacing isometries
+by similitudes with a \emph{common} multiplier in
+$\widehat{\adZ}^{\,\times}$. At primes dividing polarization degrees
+this definition still uses the actual Tate lattices. Let $\Gamma\subset
+\adG$ be the adelic image of $G_K$, and $\Delta$ its closed commutator
+subgroup.
+
+\medskip\noindent\textbf{Theorem B.}
+\emph{For every $d,r\ge1$ there is a positive integer $M=M(d,r)$ such
+that for all the above tuples with $[K:\adQ]\le d$,}
+\[
+             \prod_\ell\adS_\ell(v_\ell(M))\ \subseteq\ \Delta .
+\]
+\emph{In particular $[\adG:\Gamma]$ is bounded in terms of $d,r$ alone.
+The same holds for each local index in the group of integral
+similitudes with common multiplier.}
+
+\subsection{Two consequences of bounded isogenies}
+
+We will use the height-independent isogeny bound of
+Section~\ref{sec:inputs} also over every extension of $K$ of degree
+at most a fixed $D$. The resulting degree bounds depend on $d,D$
+and the dimension. Let $C$ be a common upper bound in dimensions two
+and four. Work over such an extension and write $n\ge1$.
+
+First, a stable free direct summand of rank $s$, $0<s<4$, in
+$T_{i,\ell}/\ell^n$ gives $\ell^{(4-s)n}\le C$.
+Indeed the quotient isogeny has degree $\ell^{sn}$. Compose with
+an isogeny back of degree at most $C$. The composite is scalar and
+kills a point of exact order $\ell^n$, so its degree is at least
+$\ell^{4n}$.
+
+Second, suppose an equivariant map $T_{i,\ell}/\ell^n\to
+T_{j,\ell}/\ell^n$ has nonzero reduction modulo $\ell$, and if $i=j$
+suppose this reduction is nonscalar. Quotient the product by its
+graph and compose with an isogeny back. If $i\ne j$ the composite
+is diagonal with integral scalar entries. Killing the graph forces
+both entries to be divisible by $\ell^n$. If $i=j$ every row $(a,b)$
+of the integral matrix of the composite satisfies $aI+bf=0$ modulo
+$\ell^n$ for the given map $f$. Independence of $I,f$ modulo $\ell$
+gives the same divisibility, by induction on $n$. In either case
+the composite factors through multiplication by $\ell^n$ on a
+fourfold. Hence $\ell^{8n}\le C\ell^{4n}$.
+
+\subsection{Large primes}
+
+We claim that the projection $\Delta_\ell$ of $\Delta$ equals
+$\adS_\ell$ for all sufficiently large $\ell$, uniformly for the tuples.
+Take $\ell\ge5$ above the bounds in Theorem~A and the polarization
+degree bound. Modulo $\ell$ the commutator projects onto every
+$\adSp_4(\adF_\ell)$, by perfectness. We use the classical facts that
+this group is perfect, simple modulo its scalar center, and every
+automorphism of its projective quotient is induced by a similitude.
+For the last fact: by \cite[3.2, p.~608]{Steinberg60} every automorphism of $\adPSp_4(\adF_\ell)$ is a product of inner, diagonal,
+field and graph automorphisms. Field automorphisms of the prime field are trivial. For type $B_2=C_2$, graph automorphisms
+exist only in characteristic $2$ \cite[3.6]{Steinberg60}. The inner and diagonal automorphisms form a group containing the
+inner ones with index $(2,\ell-1)=2$ \cite[3.4]{Steinberg60}. Conjugation by a similitude with non-square multiplier is not
+inner, so it realizes the nontrivial class.
+
+If the residual commutator were a proper subdirect product, two
+of its coordinates would agree projectively up to a similitude $U$.
+Indeed take a minimal subtuple with proper image and separate its
+last coordinate. By Goursat's lemma there is a nontrivial common
+quotient of the last factor and the product of the preceding ones.
+Passing to a simple quotient gives $\adPSp_4(\adF_\ell)$, and exactly
+one preceding factor maps onto it, since the images commute and
+are normal. This proves the assertion. The projective graph is
+normalized by the full residual image. Its centralizer calculation
+shows that for all $\sigma\in G_K$,
+\[
+       \overline\rho_j(\sigma)
+       =\epsilon(\sigma)\,U\overline\rho_i(\sigma)U^{-1}.
+\]
+In fact the discrepancy centralizes $\adPSp_4$ in $\adPGSp_4$.
+A lift of that discrepancy commutes with $\adSp_4$ up to a scalar character, trivial
+by perfectness, and the centralizer is scalar by the transvections
+in all directions. The common multiplier gives $\epsilon^2=1$.
+Over an extension of degree at most two, $U$ therefore contradicts
+the graph bound above for large $\ell$.
+
+We give the lifting argument for the product. For a vector $x$ in
+one factor let $N_x(v)=\langle v,x\rangle x$, extended by zero on
+the other factors. Lift $x$ integrally. Choose $g\in\Delta_\ell$
+congruent to $1+N_x$ modulo $\ell$. Then
+\[
+                g^\ell\equiv 1+\ell N_x\pmod{\ell^2}.
+\]
+Indeed, writing $g=1+N_x+\ell W$, the terms linear in $\ell W$
+sum after division by $\ell$ to
+$\sum_{j=0}^{\ell-1}(1+jN_x)W(1+(\ell-1-j)N_x)$, which vanishes
+modulo $\ell$ by the sums of powers of degrees zero through two.
+The $N_x$ span the symplectic Lie algebra in each factor, by
+identification with symmetric tensors. Powers by $\ell$ propagate
+these directions to every higher level by the binomial formula.
+At each level $n\ge1$, the reduction of $(g-1)/\ell^n$ for
+$g\in\adS_\ell(n)$ lies in that Lie algebra modulo $\ell$.
+Successive approximation and closedness now give the claim.
+
+\subsection{Compactness at one fixed prime}
+
+Fix $\ell$, including $\ell=2$. Suppose that there is no uniform
+depth $n$ with $\adS_\ell(n)\subseteq\Delta_\ell$. Choose a sequence
+of tuples violating containment at depths tending to infinity.
+By the elementary divisors of the bounded polarizations, after
+choosing bases and passing to a subsequence the alternating matrices
+can be fixed: they are direct sums of two standard alternating blocks
+scaled by powers of $\ell$ with bounded exponents. Thus all the groups
+$\adS_\ell$ in this sequence are the same. At every finite level the
+images of $G_K$ eventually agree after diagonal subsequence selection.
+Let $H$ be the inverse limit of these images, inside the product of
+the corresponding integral similitude groups. Each stabilized
+finite image is the reduction of $H$ by surjectivity between levels.
+
+Write $V_i=\adQ_\ell^4$ in the chosen bases. On \emph{every open
+subgroup} $H'$ of $H$, each $V_i$ is irreducible, its commuting
+algebra is $\adQ_\ell$, and
+$\adHom_{H'}(V_i,V_j)=0$ for $i\ne j$.
+Indeed $H'$ is given by a fixed subgroup at some finite level.
+Its preimages for all sufficiently late tuples correspond to
+extensions of fixed relative degree $D=[H:H']$, and agree with $H'$ at any desired
+finite precision if we go sufficiently far out. A stable proper
+nonzero subspace gives a stable direct summand modulo every $\ell^n$
+by intersecting with the lattice, contrary to the first bound.
+An intertwiner between different factors can be scaled to an
+integral one nonzero modulo $\ell$. A nonscalar commuting operator
+can first have a scalar subtracted and then be scaled to be integral
+and nonscalar modulo $\ell$, by primitivity in the quotient by the
+scalar line. The second bound gives both contradictions.
+
+Let $J$ be the identity component of the Zariski closure of $H$
+over $\adQ_\ell$. The subgroup $H\cap J$ is open and Zariski
+dense in $J$. Consequently each $V_i$ is absolutely irreducible
+for $J$: the finite-dimensional associative algebra spanned by
+$H\cap J$ is the full matrix algebra by irreducibility and scalar
+commutant (the density theorem). Intertwiners still vanish after
+scalar extension since they are solutions to linear equations.
+The unipotent radical of $J$ acts trivially by irreducibility
+and the fixed-vector theorem for unipotent groups, so $J$ is
+reductive. Its connected center acts by scalars, equal on the
+different factors because their squares are the common multiplier.
+
+\paragraph{The Hodge--Tate constraint on the limit.}
+For each tuple choose a place over $\ell$ and pass locally to the
+field obtained by adjoining all $3$-torsion of all factors, using
+$4$-torsion instead if $\ell=3$. Raynaud's criterion
+\cite[Theorem~3.5]{SilverbergZarhin} gives semistability.
+The local degrees are bounded, so we may identify a subsequence of
+these fields with a fixed finite extension $L/\adQ_\ell$. There are
+only finitely many continuous homomorphisms from $G_L$ to any given
+finite group, by finiteness of local extensions of bounded degree.
+Taking another diagonal subsequence gives a continuous
+representation $G_L\to H$ agreeing with these local restrictions
+at every fixed level eventually.
+
+Each resulting $V_i$ is semistable with weights in $\{0,1\}$ by
+Liu's theorem \cite[Conjecture~1.0.1 proved in \S\S7--8]{LiuLimit},
+with the correction in \cite[Errata, pp.~18--19]{LiuKisin}.
+The result includes $\ell=2$ and arbitrary absolute ramification.
+Indeed every reduction modulo $\ell^n$ is the quotient of a lattice
+in one of the semistable representations of that weight range by
+$\ell^n$ times the same lattice. Its determinant in characteristic
+zero is cyclotomic squared, by agreement at every level. Thus the
+weights are $0,0,1,1$.
+
+Over $\overline{\adQ}_\ell$, the derived Lie algebra in any one
+factor must be $\mathfrak{sp}_4$ or principal $\mathfrak{sl}_2$.
+Here are the details. It acts irreducibly since the connected
+center is scalar. Its rank is at most two. Of the simple types of
+rank at most two, $G_2$ is too large, $A_2$ has no irreducible of
+dimension four by the dimension formula
+$(a+1)(b+1)(a+b+2)/2$, and $B_2=C_2$ gives the whole algebra by
+dimension. In type $A_1$ the four-dimensional irreducible is the
+symmetric cube. Two simple factors would give a tensor of two
+standard two-dimensional modules. Its unique invariant bilinear
+form up to scalar is symmetric, which is impossible.
+
+In the principal case the trace-orthogonal projector onto that Lie
+algebra inside $\adEnd(V_i)$ is defined over $\adQ_\ell$ and fixed
+by $H$, which normalizes $J$. It is in particular a $G_L$-map.
+It must preserve the Hodge--Tate grading after extension to
+$\mathbb C_\ell$, since $\mathbb C_\ell(a)$ and $\mathbb C_\ell(b)$
+have no nonzero $G_L$-equivariant linear maps between them for
+$a\ne b$ by \cite[Theorem~2.2.7, p.~15]{BrinonConrad}. Thus the grading torus on $V_i$
+normalizes the principal algebra. By the same elementary
+normalizer calculation as in Section~\ref{sec:sym3}, valid also
+in characteristic zero, each of its elements is a scalar times
+a symmetric cube. This is impossible for an element with eigenvalues
+$1,1,t,t$ for $t$ of infinite order. Indeed the consecutive ratio
+in the four-term geometric progression would have order at most
+two if there were only two distinct entries, forcing $t=-1$.
+This proves fullness in each factor.
+
+The derived Lie algebra of $J$ is therefore the entire product.
+Otherwise two factors are linked by a Lie algebra isomorphism,
+by the same minimal-subtuple argument using simple Lie algebras
+and ideals. The standard representation is the unique irreducible
+of dimension four for $\mathfrak{sp}_4$ (the dimension formula
+is $(a+1)(b+1)(a+b+2)(a+2b+3)/6$). The link would identify the two
+representations of the derived Lie algebra, hence of the Lie
+algebra of $J$ since the connected center acts equally. This
+identifies the representations of the connected algebraic group
+$J$ in characteristic zero, contradicting the vanishing of
+intertwiners.
+
+\paragraph{From the limiting group to uniform depth.}
+Let $C_H$ be the closed commutator of $H$, and put
+$\ads=\bigoplus_i \mathfrak{sp}(V_i)$ and
+$\adL=\ads\cap\bigoplus_i M_4(\adZ_\ell)$.
+For $a\ge2$ the matrix logarithm identifies $\adS_\ell(a)$ with
+$\ell^a\adL$. Indeed the convergent logarithm and exponential
+are inverse at these depths, and the adjoint for the alternating
+form takes an isometry to its inverse, hence its logarithm to
+its negative. This works also for a nonunimodular form by computing
+the adjoint over $\adQ_\ell$.
+
+Let $W$ be the $\adQ_\ell$-span of the logarithms of
+$C_H\cap\adS_\ell(2)$. It is stable under conjugation by $H$
+and therefore by $J$. Its projection to every factor is nonzero,
+since otherwise the commutator would have finite projection there,
+whereas its Zariski closure contains the derived group of $J$
+by density and the commutator morphism. Hence $W=\ads$, since
+each summand is simple and the different factors act independently
+by the adjoint representation.
+
+Choose finitely many such logarithms $X_j$ spanning $\ads$.
+Their integral span contains $\ell^b\adL$ for some $b\ge2$.
+For a basis $Y_i$ of $\adL$ express $\ell^b Y_i$ as an integral
+linear combination of the $X_j$ over $\adZ_\ell$.
+Multiply the corresponding exponentials raised to those coefficients
+times $\ell^m$, using continuity of powers, with $m\ge b+2$.
+The products in $C_H$ satisfy
+\[
+       g_i\equiv 1+\ell^{m+b}Y_i\pmod{\ell^{m+b+1}} .
+\]
+Indeed all terms of degree at least two in the exponential and
+product expansions have valuation at least $2(m+2)-1$.
+The same finite images occur in the commutators of all sufficiently
+late tuples, since reduction commutes with taking the closed
+commutator. Raising these elements to successive $\ell$-powers
+gives the corresponding directions at all higher levels. Since
+$\adL$ is saturated and the logarithm describes the congruence
+quotients, successive approximation gives $\adS_\ell(m+b)$ in
+each of these commutators. This contradicts the choice of sequence.
+
+\subsection{Adelic assembly}
+
+For each finite set of primes $S$, the projection of $\Delta$
+to $\prod_{\ell\in S}\adS_\ell$ contains a uniform product of
+congruence subgroups. Indeed intersect that projection with
+$\prod_{\ell\in S}\adS_\ell(2)$. This costs bounded index by
+reduction modulo the squares of the primes. The intersection is
+the product of its projections: a closed subgroup of a product
+of pro-$\ell$ groups for distinct primes splits, as follows by
+taking powers using the Chinese remainder theorem and passing to
+limits. Each projection has bounded index in $\adS_\ell$ by the
+fixed-prime result. A subgroup of index at most $b$ contains the
+$b!$-th powers by the action on cosets. The exponential description
+at depth two gives containment of $\adS_\ell(2+v_\ell(b!))$.
+
+Choose $B_0\ge5$ above the uniform large-prime cutoff already proved.
+For $\ell>B_0$ the group $\adS_\ell$ has just one possible nonabelian
+finite simple composition factor, $\adPSp_4(\adF_\ell)$, and no
+nontrivial abelian quotient. In fact the kernel of reduction is
+pro-$\ell$, and the closed commutator surjects modulo $\ell$, so equals
+the group by the lifting argument. The orders
+$\ell^4(\ell^2-1)(\ell^4-1)/2$ are strictly increasing.
+For $\ell\le B_0$ all nonabelian finite simple composition factors
+of finite quotients of the joint projection at these primes have
+bounded order: modulo the product of the first congruence kernels
+the order is at most $\prod_{\ell\le B_0}|\adGL_4(\adF_\ell)|^r$,
+and the kernel has only solvable finite quotients.
+Choose $B_1\ge B_0$ so the displayed projective orders for $\ell>B_1$
+exceed this bound. In any finite projection containing the primes
+through $B_1$, a new factor at $\ell>B_1$ must occur independently.
+Indeed the old and new projections have no common nontrivial finite
+simple quotient, using also the simple factors at $B_0<q\le B_1$
+and at any previously added larger primes. For the old joint
+projection this follows by taking the kernel of projection to the
+primes through $B_0$ and successively projecting it to the remaining
+factors: the successive images are normal in their full factors.
+Goursat's lemma applies, since any nontrivial common profinite
+quotient has a nontrivial finite simple quotient.
+Taking all finite projections and using closedness proves the
+claimed containment with $M=\prod_{\ell\le B_1}\ell^{2+v_\ell(b!)}$
+for the bound $b$ associated with that fixed finite set.
+Finally the common multiplier of $\Gamma$
+is cyclotomic, of index at most $d$ in $\widehat{\adZ}^{\,\times}$.
+Together with the containment this proves Theorem~B.
+\endgroup
+
+\section{The uniform large image question of Ghate and Parent}\label{sec:gl2}
+\begingroup
+\newcommand{\gpEnd}{\operatorname{End}}
+\newcommand{\gpGL}{\operatorname{GL}}
+\newcommand{\gpSL}{\operatorname{SL}}
+\newcommand{\gpPSL}{\operatorname{PSL}}
+\newcommand{\gpPGL}{\operatorname{PGL}}
+\newcommand{\gpF}{\mathbb F}
+\newcommand{\gpQ}{\mathbb Q}
+\newcommand{\gpZ}{\mathbb Z}
+
+This application uses the uniform arithmetic inputs of
+Section~\ref{sec:inputs} in arbitrary dimension.
+An abelian variety is of CM type if its geometric rational
+endomorphism algebra contains a commutative semisimple algebra of
+dimension twice the dimension of the variety.
+
+\medskip\noindent\textbf{Theorem C.}
+\emph{Given $d,g\ge1$, there exists $B(d,g)$ with the following
+property. Let $[K:\gpQ]\le d$ and let $A/K$ be a simple non-CM
+abelian variety of dimension at most $g$ such that
+$E=\gpEnd_K(A)\otimes\gpQ$ is a number field of degree $\dim A$.
+For every $p>B(d,g)$ and every prime $\mathfrak p$ of $E$ above $p$,
+the projective image on $A[\mathfrak p]$ contains
+$\gpPSL_2(\gpF_p)$ after a choice of basis over the residue field.}
+
+For $K=\gpQ$ this answers \cite[Question~1.2, p.~3]{GhateParent}.
+We work with the endomorphism ring over the ground field in the
+statement. It can grow over extensions, which is why the argument
+below keeps track of all multiplicities.
+
+\begin{lemma}\label{lem:gpnocharacters}
+Fix a bound on the dimension and on the degree of the number field
+$F$. For all sufficiently large primes $p$, uniformly in these bounds,
+if $B/F$ has no geometric simple factor of CM type, then
+$B[p]\otimes_{\gpF_p}\overline{\gpF}_p$ is semisimple as a $G_F$-module
+and has no one-dimensional constituent.
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal O=\gpEnd_F(B)$ and $V=B[p]$.
+Theorem~\ref{thm:chain-coleman} gives only finitely many possibilities
+for the abstract order $\mathcal O$. Thus outside a fixed finite set
+of primes, $R=\mathcal O/p\mathcal O$ is semisimple and splits over
+$\overline{\gpF}_p$ with the same matrix sizes as in characteristic
+zero. In detail, split each of the finitely many rational algebras over
+a number field and invert a nonzero integer to make the splitting
+isomorphism and its inverse integral on the corresponding order and
+product of matrix rings. This works by clearing the entries in bases
+on both sides. The natural action of $R$ on $V$ is faithful: an
+endomorphism killing $B[p]$ factors through $[p]$ over $F$.
+
+Choose $p$ also larger than the isogeny bounds of
+Corollary~\ref{cor:isogeny} for $B$ and $B^2$. Every stable subspace
+of $V$ is the kernel of some $a\in R$. Indeed quotient by the
+subspace and return by an isogeny of degree prime to $p$.
+As $R$ is semisimple, $aba=a$ for some $b\in R$ by ordinary
+linear algebra over division rings. Then $1-ba$ is an equivariant
+projection onto that kernel. This proves semisimplicity over
+$\gpF_p$, hence also over its algebraic closure: the image of the
+group algebra acts faithfully on a semisimple module and is therefore
+semisimple, and the base field is perfect.
+
+In fact $R=\gpEnd_{G_F}(V)$. For a commuting map $f$ take the
+quotient of $B^2$ by its graph and again return by an isogeny of
+degree prime to $p$. Write the resulting matrix over $R$ by columns
+as $(X\ Y)$. Its kernel on $V^2$ is exactly the graph, so $X+Yf=0$
+and $Y$ is injective on $V$. The map $R\to R^2$ of right modules
+given by $z\mapsto Yz$ is then injective by faithfulness on $V$.
+It splits by semisimplicity, giving a row $Z$ with $ZY=1$.
+Thus $f=-ZX\in R$. Commutation is a system of linear equations,
+so the same equality holds after extending scalars.
+
+To compute the multiplicities, write $B$ up to $F$-isogeny as a
+product of powers $B_j^{n_j}$ of mutually nonisogenous $F$-simple
+varieties, and write $D_j=\gpEnd_F(B_j)\otimes\gpQ$, a division
+algebra with center $F_j$ and $[D_j:F_j]=m_j^2$. The corresponding
+factor of $\mathcal O\otimes\gpQ$ is $M_{n_j}(D_j)$. For each
+embedding of $F_j$, the simple module of its split matrix algebra
+occurs in geometric first homology with multiplicity
+\[
+              t_j=\frac{2\dim B_j}{m_j[F_j:\gpQ]} .
+\]
+Indeed the rational homology of $B_j$ has dimension
+$2\dim B_j/[F_j:\gpQ]$ over $F_j$, and the split simple module
+for $D_j$ has dimension $m_j$. Passing to the power multiplies
+the homology dimension and the simple module dimension by the
+same $n_j$. Each $t_j$ is at least two. Equality $t_j=1$ would
+give a maximal subfield of $D_j$ of degree $2\dim B_j$ over
+$\gpQ$, making $B_j$ of CM type. Here a CM variety has only CM
+geometric simple factors: in a geometric isogeny decomposition,
+a commutative semisimple algebra faithfully acting on homology
+has dimension at most the homology dimension in each factor, so
+equality forces equality in every isotypic factor. For
+$M_n(D)$ this maximum is $nm[F_D:\gpQ]$ with $F_D$ the center and
+$m^2=[D:F_D]$, by splitting into matrices over an algebraic
+closure and taking diagonal algebras over maximal subfields.
+
+The same multiplicities occur on $V\otimes\overline{\gpF}_p$.
+Choose a complex embedding. Complex uniformization identifies
+the integral Tate lattice with integral first homology tensored
+with $\gpZ_p$, compatibly with endomorphisms. After the integral
+splitting above, apply a diagonal matrix unit of each block.
+Its image is a direct summand, hence has the same rank before
+and after reduction. This rank is exactly the multiplicity.
+On the other hand, for a semisimple representation over an
+algebraically closed field the multiplicities of the simple
+modules of its full commutant are the dimensions of the distinct
+irreducible group constituents, by the isotypic decomposition.
+Thus all these dimensions are at least two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem C]
+All geometric simple factors of $A$ are non-CM. Indeed the Galois
+group acts transitively on the geometric isotypic components by
+$K$-simplicity: a proper union of orbits would give a nontrivial
+rational idempotent defined over $K$. The CM property is invariant
+under conjugation, and a product of CM factors is of CM type.
+This proves the assertion even when $A$ is not geometrically simple.
+
+By Theorem~\ref{thm:chain-coleman} the orders $\gpEnd_K(A)$ form
+a finite list up to isomorphism. For $p$ sufficiently large they
+are therefore maximal at $p$ and $p$ is unramified in $E$.
+Now $A[\mathfrak p]$ denotes the summand of $A[p]$ for the
+corresponding factor of $\mathcal O_E/p\mathcal O_E$.
+It has dimension two over the residue field by the rank calculation
+on homology, since $[E:\gpQ]=\dim A$. After any embedding of
+the residue field in $\overline{\gpF}_p$ this two-dimensional
+representation remains irreducible over every extension of $K$
+of degree at most $60$, by Lemma~\ref{lem:gpnocharacters}
+applied with the bounds $60d,g$.
+Thus it suffices to use the finite lists of orders through dimension
+$g$ and the isogeny bounds through dimension $2g$, both for field
+degrees at most $60d$.
+
+Take $p>5$. In Dickson's classification
+\cite[Theorem~D, pp.~4--5]{Faber}, a cyclic or dihedral
+projective image preserves a line over the algebraic closure
+after passing to a subgroup of index at most two. The Klein four
+group likewise has a cyclic subgroup of index two. A group with a
+unique nontrivial Sylow $p$-subgroup preserves its unique fixed
+point on the projective line. The remaining exceptional groups
+of order at most $60$ become projectively trivial over an extension
+of degree at most $60$. All these cases contradict the preceding
+irreducibility, as does the trivial group. The only remaining
+possibilities, up to conjugacy over the residue field, are
+$\gpPSL_2(\gpF_{p^s})$ and $\gpPGL_2(\gpF_{p^s})$ for a positive
+divisor $s$ of the residue degree. Both contain the asserted group.
+\end{proof}
+\endgroup
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+\bibitem{Serre72} J.-P. Serre, Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques, Invent. Math. 15 (1972), 259--331.
+\bibitem{Mazur78} B. Mazur, Rational isogenies of prime degree, Invent. Math. 44 (1978), 129--162.
+\bibitem{BiluParent11} Yu. Bilu and P. Parent, Serre's uniformity problem in the split Cartan case, Ann. of Math. 173 (2011), 569--584.
+\bibitem{MasserWustholz93} D. Masser and G. W\"ustholz, Galois properties of division fields of elliptic curves, Bull. London Math. Soc. 25 (1993), 247--254.
+\bibitem{Mitchell} H. H. Mitchell, The subgroups of the quaternary abelian linear group, Trans. Amer. Math. Soc. 15 (1914), no.~4, 379--396.
+\bibitem{Lombardo16} D. Lombardo, Explicit surjectivity of Galois representations for abelian surfaces and $\GL_2$-varieties, J. Algebra 460 (2016), 26--59; arXiv:1411.1703.
+\bibitem{Dieulefait02} L. V. Dieulefait, Explicit determination of the images of the Galois representations attached to abelian surfaces with $\End(A)=\Z$, Experiment. Math. 11 (2002), no.~4, 503--512; arXiv:math/0110340.
+\bibitem{Remond} G. R\'emond, Conjectures uniformes sur les vari\'et\'es ab\'eliennes, Q. J. Math. 69 (2018), no.~2, 459--486.
+\bibitem{Goel104} D. Goel, Weak Bombieri--Lang implies Coleman's endomorphism conjecture in every dimension, preprint (2026), Hexagon 2612.01578v1, \href{https://doi.org/10.5281/zenodo.25142581}{doi:10.5281/zenodo.25142581}
+\bibitem{OpenAIVojta} OpenAI, Vojta's conjecture and strong Bombieri--Lang, preprint, December 11, 2026,
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+\bibitem{Turcas} G. C. \c{T}urca\c{s}, On Serre's uniformity question and the Bombieri--Lang conjecture, arXiv:2612.13015 (2026).
+\bibitem{LombardoVerzobio} D. Lombardo and M. Verzobio, On the local-global principle for isogenies of abelian surfaces, Selecta Math. (N.S.) 30 (2024), Paper No.~18; arXiv:2206.15240.
+\bibitem{Bartlett}
+R. Bartlett, \emph{Inertial and Hodge--Tate weights of crystalline representations},
+arXiv:1811.10260v2, 2019.
+\bibitem{Gunton}
+C. Gunton, \emph{Semistable abelian varieties and maximal torsion
+$1$-crystalline submodules}, J. Th\'eor. Nombres Bordeaux \textbf{33}
+(2021), 39--81.
+\bibitem{LiuKisin}
+T. Liu, \emph{A note on lattices in semi-stable representations},
+Math. Ann. \textbf{346} (2010), 117--138.
+Numbering and pages refer to the author's revised manuscript,
+\url{https://www.math.purdue.edu/~tongliu/pub/latticesnew2.pdf}
+\bibitem{SilverbergZarhin}
+A. Silverberg and Yu. G. Zarhin, \emph{Semistable reduction and torsion
+subgroups of abelian varieties}, Ann. Inst. Fourier (Grenoble)
+\textbf{45} (1995), 403--420.
+\bibitem{LiuLimit}
+T. Liu, \emph{Torsion $p$-adic Galois representations and a conjecture of Fontaine},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{40} (2007), 633--674.
+See also the errata in \cite{LiuKisin}.
+\bibitem{BrinonConrad}
+O. Brinon and B. Conrad, \emph{CMI Summer School Notes on $p$-adic Hodge
+Theory}, preliminary version, 2009.
+\bibitem{BHRD13} J. N. Bray, D. F. Holt and C. M. Roney-Dougal, \emph{The maximal subgroups of the low-dimensional finite classical
+groups}, London Math. Soc. Lecture Note Ser. 407, Cambridge Univ. Press, Cambridge, 2013.
+\bibitem{Steinberg60} R. Steinberg, Automorphisms of finite linear groups, Canad. J. Math. 12 (1960), 606--615.
+\bibitem{GhateParent}
+E. Ghate and P. Parent, \emph{On uniform large Galois images for
+modular abelian varieties}, arXiv:1109.6676v1, 2011.
+\bibitem{Faber}
+X. Faber, \emph{Finite $p$-irregular subgroups of
+$\mathrm{PGL}_2(k)$}, arXiv:1112.1999v4, 2024.
+\bibitem{SGA7} A. Grothendieck, Mod\`eles de N\'eron et monodromie, SGA 7 I, Expos\'e IX, Lecture Notes in Math. 288, Springer, 1972.
+\end{thebibliography}
+\end{document}
