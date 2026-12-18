@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "SerreUniformity",
+  "definition_names": [],
+  "theorem_names": [
+    "SerreUniformity.lem_2_7_central_reduction",
+    "SerreUniformity.lem_2_7_case_A",
+    "SerreUniformity.lem_2_7_case_5",
+    "SerreUniformity.lem_3_1_degree",
+    "SerreUniformity.lem_3_2_graph",
+    "SerreUniformity.lem_3_2_degree",
+    "SerreUniformity.lem_4_3_rank_two",
+    "SerreUniformity.lem_4_4_triple",
+    "SerreUniformity.lem_4_4_charpoly",
+    "SerreUniformity.lem_4_4_adjoint",
+    "SerreUniformity.lem_4_4_lowering",
+    "SerreUniformity.thm_4_1_integrality",
+    "SerreUniformity.sym3_mul",
+    "SerreUniformity.thm_4_1_sym3_smith",
+    "SerreUniformity.thm_4_1_exponent_list",
+    "SerreUniformity.thm_4_1_exponents",
+    "SerreUniformity.thm_4_1_core",
+    "SerreUniformity.thm_4_1_image",
+    "SerreUniformity.thm_4_1_laurent",
+    "SerreUniformity.thm_4_1_transport",
+    "SerreUniformity.thm_4_1_transport_consistent",
+    "SerreUniformity.thm_4_1_normalizer",
+    "SerreUniformity.cor_4_5_card",
+    "SerreUniformity.cor_4_5_bound",
+    "SerreUniformity.lem_7_1_kernel_projection",
+    "SerreUniformity.lem_7_1_commutant",
+    "SerreUniformity.thm_A_deduction",
+    "SerreUniformity.cor_A_prime_deduction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

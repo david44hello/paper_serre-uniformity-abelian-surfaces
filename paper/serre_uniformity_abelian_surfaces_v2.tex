@@ -56,11 +56,13 @@ exclude it unconditionally and explicitly, for every abelian surface over a fiel
 $\ell>1+2d\,|\GL_4(\F_3)|$, by an integral Breuil--Kisin argument: a Frobenius normalizing a principal $\mathfrak{sl}_2$ would have
 elementary divisors in arithmetic progression, which the Hodge type of an abelian surface forbids. The remaining cases follow from
 height-free bounds for minimal isogeny degrees, which we obtain from R\'emond's work, the deduction of Coleman's endomorphism conjecture
-from the weak Bombieri--Lang conjecture, and the recent proof of the latter.
+from the weak Bombieri--Lang conjecture, and the recent proof of the latter. Selected results of this paper are formalized in Lean.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (all times UTC).\\
-2026-12-18, 10:20 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25377722}{doi:10.5281/zenodo.25377722} (latest version at \href{https://doi.org/10.5281/zenodo.25377721}{doi:10.5281/zenodo.25377721}); GitHub (tag v1): \url{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces}}
-\setcounter{footnote}{1}
+2026-12-18, 10:20 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25377722}{doi:10.5281/zenodo.25377722} (latest version at \href{https://doi.org/10.5281/zenodo.25377721}{doi:10.5281/zenodo.25377721}); GitHub (tag v1): \url{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces}\\
+2026-12-18, 11:25 UTC --- v2 (this version; Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25379346}{doi:10.5281/zenodo.25379346} (GitHub tag v2 adds the Lean 4 formalization; scope and Lean source in footnote~2).}
+\footnotetext[2]{\raggedright Core structural results of this paper are formalized in Lean 4 with zero custom axioms, checked with lake comparator using nanoda 0.4.32; Lean source: \url{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v2/lean} (Details: Theorem 4.1 is proved from the Frobenius and Galois equations of the matrices that Lemma 4.3 constructs, with the algebraic core of its proof; the deduction of Theorem A in Section 5 is proved from the conclusions of Lemma 2.7, Proposition 3.3 and Corollary 4.5, and that of Corollary A$'$ also uses the surjectivity of the multiplier; and steps of Lemmas 2.7, 3.1, 3.2, 4.3, 4.4 and 7.1 and of Corollary 4.5 are proved. Abelian varieties and their Galois representations are not in Lean's library, so the inputs about them enter as explicit hypotheses.)}
+\setcounter{footnote}{2}
 \setcounter{tocdepth}{1}
 \tableofcontents
 
