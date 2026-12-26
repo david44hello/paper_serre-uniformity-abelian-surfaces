@@ -1,26 +1,49 @@
 \documentclass[11pt,reqno]{amsart}
-\usepackage[letterpaper,margin=1in]{geometry}
+
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem}
-\usepackage{xurl}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array,enumitem,graphicx}
+\usepackage[hyphens]{url}
+\usepackage[letterpaper,margin=1in]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
-\hypersetup{pdftitle={Serre's Uniformity Question for Abelian Surfaces}, pdfauthor={Dave Goel}}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+\raggedbottom
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.48}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.60}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+
+\graphicspath{{./}{../figures/}{figures/}}
+
+\hypersetup{
+  pdftitle={Serre's (1972) Uniformity Question Solved for Abelian Surfaces},
+  pdfauthor={Dave Goel}
+}
+
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks[2]
 \numberwithin{equation}{section}
+
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \newtheorem*{theoremA}{Theorem A}
 \newtheorem*{corollaryA}{Corollary A$'$}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Open Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+
 \providecommand{\Z}{\mathbb{Z}}
 \providecommand{\Q}{\mathbb{Q}}
 \providecommand{\F}{\mathbb{F}}
@@ -34,81 +57,81 @@
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\Ad}{Ad}
 \newcommand{\rhobar}{\overline{\rho}}
-\title[Serre's uniformity question for abelian surfaces]{Serre's Uniformity Question for Abelian Surfaces}
+
+\title[Serre's (1972) uniformity question for abelian surfaces]{Serre's (1972) Uniformity Question\\ Solved for Abelian Surfaces}
 \author{Dave Goel}
 \subjclass[2020]{Primary 11G10; Secondary 11F80, 14K15, 11S20}
 \keywords{abelian surfaces, Galois representations, Serre's uniformity question, mod-$\ell$ images, symplectic groups, Breuil--Kisin modules, Bombieri--Lang conjecture, isogeny bounds}
+
 \begin{document}
 
 \maketitle
 \thispagestyle{empty}
 
 \begin{center}
-\vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25377722}{December 18, 2026, 10:20 UTC}\footnotemark[1]
+\vspace{-1.3\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25377722}{December 18, 2026, 10:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MZHJH.ADLAT}{mathpreprints.org/MZHJH.ADLAT}
 \end{center}
-\vspace{0.5\baselineskip}
+\vspace{0.15\baselineskip}
 
 \begin{abstract}
 For every $d\ge1$ we prove that there is a constant $B(d)$ such that, for every number field $K$ of degree at most $d$ and every
-abelian surface $A/K$ whose geometric endomorphism ring is $\Z$, the image of the mod-$\ell$ Galois representation of $A$ contains
-$\Sp_4(\F_\ell)$ for every prime $\ell>B(d)$; over $\Q$ it is all of $\GSp_4(\F_\ell)$. This answers in dimension two the analogue of
-Serre's 1972 uniformity question for elliptic curves. We also bound the adelic index uniformly, for any fixed number of pairwise
-geometrically non-isogenous such surfaces, and we answer a question of Ghate and Parent on uniformly large images for abelian varieties
-of $\GL_2$-type. The case of an image in the normalizer of the principal symmetric-cube subgroup is invisible to isogeny methods. We
-exclude it unconditionally and explicitly, for every abelian surface over a field of degree at most $d$ and every
-$\ell>1+2d\,|\GL_4(\F_3)|$, by an integral Breuil--Kisin argument: a Frobenius normalizing a principal $\mathfrak{sl}_2$ would have
-elementary divisors in arithmetic progression, which the Hodge type of an abelian surface forbids. The remaining cases follow from
-height-free bounds for minimal isogeny degrees, which we obtain from R\'emond's work, the deduction of Coleman's endomorphism conjecture
-from the weak Bombieri--Lang conjecture, and the recent proof of the latter.\footnotemark[2]
+abelian surface $A/K$ with $\End_{\overline K}(A)=\Z$, the mod-$\ell$ Galois image of $A$ contains $\Sp_4(\F_\ell)$ for every prime
+$\ell>B(d)$; over $\Q$ it equals $\GSp_4(\F_\ell)$. This settles in dimension two the analogue of Serre's 1972 uniformity question
+for elliptic curves. We also bound uniformly the index of the adelic Galois image inside the integral similitude group with common
+multiplier for any fixed number of pairwise geometrically non-isogenous such surfaces, and in any bounded dimension we obtain
+uniformly large projective images ($\supseteq\mathrm{PSL}_2(\F_p)$) for simple non-CM abelian varieties whose $K$-endomorphism
+algebra is a number field of degree $\dim A$, answering a question of Ghate and Parent over $\Q$. The normalizer of the principal
+symmetric-cube subgroup is invisible to isogeny methods; we exclude it unconditionally and explicitly, for every abelian surface over
+a number field of degree at most $d$ and every $\ell>1+2d\,|\GL_4(\F_3)|$, by showing that a Breuil--Kisin Frobenius normalizing a
+principal $\mathfrak{sl}_2$ would have elementary-divisor exponents in arithmetic progression, which the Hodge type forbids. The
+remaining cases follow from height-free minimal isogeny bounds obtained via R\'emond's theorem, Coleman's endomorphism conjecture,
+and the recent proof of the weak Bombieri--Lang conjecture.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (UTC; \href{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/main/timestamps}{timestamp proofs}):\begin{itemize}[leftmargin=1.0em,topsep=0pt,itemsep=0pt,parsep=0pt]\raggedright
-\item \textbf{2026-12-18, 10:20 UTC} --- v1: \href{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v1}{GitHub v1} $\cdot$ Zenodo \href{https://doi.org/10.5281/zenodo.25377722}{doi:10.5281/zenodo.25377722} (latest \href{https://doi.org/10.5281/zenodo.25377721}{doi:10.5281/zenodo.25377721} )
-\item \textbf{2026-12-18, 11:25 UTC} --- v2 (Lean~4 files added, mathematics unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25379346}{doi:10.5281/zenodo.25379346} $\cdot$ \href{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v2}{GitHub v2}
-\item \textbf{2026-12-18, 15:20 UTC} --- v3 (Lean~4 scope wording updated, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25388261}{doi:10.5281/zenodo.25388261} $\cdot$ \href{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v3}{GitHub v3}
-\item \textbf{2026-12-21, 22:42 UTC} --- v4 (Lean~4 scope wording updated, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25453251}{doi:10.5281/zenodo.25453251} $\cdot$ \href{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v4}{GitHub v4}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MZHJH.ADLAT}{mathpreprints.org/MZHJH.ADLAT} and \href{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-18, 10:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25377722}{doi:10.5281/zenodo.25377722} (latest \href{https://doi.org/10.5281/zenodo.25377721}{25377721}) $\cdot$ \href{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v1}{GitHub v1}
+\item \textbf{2026-12-18, 11:25 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25379346}{doi:10.5281/zenodo.25379346} $\cdot$ \href{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v2}{GitHub v2}
+\item \textbf{2026-12-18, 15:20 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25388261}{doi:10.5281/zenodo.25388261} $\cdot$ \href{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v3}{GitHub v3}
+\item \textbf{2026-12-21, 23:22 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25453251}{doi:10.5281/zenodo.25453251} $\cdot$ \href{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v4}{GitHub v4} $\cdot$ \href{https://hexagonmath.org/abs/2612.04096}{Hexagon 2612.04096}
+\item \textbf{2026-12-26, 01:12 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25643917}{doi:10.5281/zenodo.25643917} $\cdot$ \href{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v5}{GitHub v5}
 \end{itemize}}
-\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v4/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 21 of 28 checked statements (algebraic, matrix, group-theoretic, and numerical steps: steps of Lemmas~2.7, 3.2, 4.3, 4.4, and~7.1, Corollary~4.5, the algebraic core and projector-transport obstruction of Theorem~4.1, and a consistency witness) are proved unconditionally, and 7 (two formulations of Theorem~4.1 from Lemma~4.3's matrices, the Section~5 deduction of Theorem~A, the deduction of Corollary~A$'$, the degree counts of Lemmas~3.1--3.2, and the commutant step of Lemma~7.1) are proved from unformalized results of this paper (the matrix data of Lemma~4.3, the conclusions of Lemma~2.7, Proposition~3.3, Corollary~4.5, and Theorem~A, and the graph-injectivity premise of Lemma~7.1), surjectivity of the cyclotomic multiplier, and the degree inequality of Corollary~2.4 (from R\'emond~\cite{Remond}) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Abelian varieties, Galois representations, Breuil--Kisin modules, and Theorems~A, B, and~C and Corollary~A$'$ as stated are not formalized.}
+\footnotetext[2]{Lean formalization forthcoming.}
 \setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
-\begin{itemize}[leftmargin=1.5em]
-\item For every $d\ge1$ there is a constant $B(d)$ such that, for every number field $K$ of degree at most $d$ and every abelian surface
-  $A/K$ with $\End_{\overline K}(A)=\Z$, the mod-$\ell$ Galois image of $A$ contains $\Sp_4(\F_\ell)$ for all primes $\ell>B(d)$
-  (Theorem~A). This answers, in dimension two, the analogue of Serre's uniformity question (1972).
-\item Over $\Q$ the mod-$\ell$ representation is surjective onto $\GSp_4(\F_\ell)$ for every $\ell>B(1)$ (Corollary~A$'$).
-\item Unconditionally and explicitly: for every abelian surface over a number field of degree at most $d$ (no assumption on its
-  endomorphisms), the mod-$p$ Galois image does not normalize a principal $\mathfrak{sl}_2$ once $p>1+2d\,|\GL_4(\F_3)|$
-  (Corollary~\ref{cor:sym3global}). This removes the symmetric-cube case, the one case invisible to isogeny methods. It follows from a
-  local theorem for semistable abelian surfaces over a $p$-adic field of ramification index $e$ with $p>\max(7,2e+1)$
-  (Theorem~\ref{thm:sym3-local}), proved by an integral Breuil--Kisin tensor-rigidity argument.
-\item Uniformity also holds at all prime powers and across primes simultaneously: for $r$ pairwise geometrically non-isogenous
-  abelian surfaces with geometric endomorphism ring $\Z$ over a field of degree at most $d$, the closed commutator subgroup of the
-  adelic image contains the principal congruence subgroup of level $M(d,r)$ of the product of the integral symplectic groups, where
-  $M(d,r)$ depends only on $d$ and $r$; and the full adelic image has index bounded in terms of $d$ and $r$ alone in the integral
-  similitude group with common multiplier (Theorem~B, \S\ref{sec:adelic}).
-\item For abelian varieties of $\GL_2$-type the same method gives uniformly large images: for a simple non-CM abelian variety $A$ of
-  dimension at most $g$ over a field $K$ of degree at most $d$ such that $\End_K^0(A)=\End_K(A)\otimes\Q$ is a number field of degree
-  $\dim A$, the projective image on $A[\mathfrak p]$ contains $\mathrm{PSL}_2(\F_p)$ for every $\mathfrak p$ above $p>B(d,g)$
-  (Theorem~C, \S\ref{sec:gl2}). Over $\Q$ this answers Question~1.2 of Ghate and Parent \cite{GhateParent}. For $g=1$ it recovers the
-  uniform elliptic result of \cite{Turcas}: since $\SL_2(\F_p)$ is perfect for $p\ge5$, an image whose projectivization contains
-  $\mathrm{PSL}_2(\F_p)$ has commutator subgroup $\SL_2(\F_p)$.
-\item Only the remaining (isogeny-type) cases use the weak Bombieri--Lang conjecture, through Coleman's endomorphism conjecture and
-  R\'emond's height-free isogeny bounds.
-\end{itemize}
-\paragraph{Context.} Serre proved that the mod-$\ell$ representation of a non-CM elliptic curve over a number field is surjective for
-all but finitely many $\ell$, and asked whether, over $\Q$, the exceptional primes are bounded independently of the curve
-\cite{Serre72}. Mazur's theorem on rational isogenies \cite{Mazur78} removes the Borel case, and Bilu--Parent \cite{BiluParent11} the
-split Cartan case for large $\ell$; uniform statements over number fields of bounded degree are now available for elliptic curves under
-the weak Bombieri--Lang conjecture \cite{Turcas}. For abelian surfaces with $\End_{\overline K}(A)=\Z$, Serre's open image theorem
-holds for each fixed $A$; Dieulefait gives explicit tests for the exceptional primes of a given surface \cite{Dieulefait02}, and
-Lombardo an explicit bound in terms of the height of $A$, under additional local hypotheses \cite{Lombardo16}. Lombardo and Verzobio
-relate uniform image bounds to a uniform form of the local-global principle for isogenies, a full solution of which they describe
-as out of reach at present \cite[Remark~2.1 and Conjecture~2.2]{LombardoVerzobio}. Two kinds of
-obstruction arise. Images contained in maximal subgroups of reducible, imprimitive, extension-field or bounded type can be detected
-by isogenies, in the spirit of Masser--W\"ustholz \cite{MasserWustholz93}, and height-free isogeny bounds then make the detection uniform.
-The normalizer of the principal symmetric-cube subgroup is different: it acts absolutely irreducibly with scalar commutant, so no
-isogeny of $A$ or of $A\times A$ sees it. Our main new input is a local argument that excludes this case unconditionally.
+
+In 1972 Serre proved that for any non-CM elliptic curve over a number field $K$, the mod-$\ell$ Galois representation maps onto
+$\GL_2(\F_\ell)$ for all but finitely many primes $\ell$. He asked whether the exceptional primes can be bounded in terms of $K$
+alone, and in particular over $\Q$ \cite[\S4.3]{Serre72}, a question at the core of Mazur's Program~B \cite{Mazur77}. Over $\Q$,
+Mazur \cite{Mazur78} ruled out Borel images for $\ell>37$, and Bilu and Parent \cite{BiluParent11} ruled out split Cartan images
+for large $\ell$.
+
+Serre later proved his open-image theorem for each fixed abelian surface $A/K$ with $\End_{\overline K}(A)=\Z$ \cite{Serre86}.
+Uniform bounds across all surfaces over fields of bounded degree remained open. Dieulefait \cite{Dieulefait02} gave explicit tests
+for a fixed surface, while Lombardo \cite{Lombardo16} proved a bound depending on the Faltings height of $A$ under extra local
+hypotheses. Lombardo and Verzobio \cite[Remark~2.1 and Conjecture~2.2]{LombardoVerzobio} linked uniform image bounds to a uniform
+local-global principle for isogenies of abelian surfaces, whose full solution they viewed as out of reach at present.
+
+Dimension two brings a new obstruction that never occurs for elliptic curves. Four of the five classes of maximal subgroups of
+$\GSp_4(\F_\ell)$ can be detected by isogenies of $A$ or $A\times A$, as in Masser and W\"ustholz \cite{MasserWustholz93}. The fifth
+class is the normalizer of the principal symmetric-cube subgroup $\Sym^3(\SL_2)$. It acts absolutely irreducibly with scalar
+commutant, so no isogeny method detects it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig1_height_vs_prime.pdf}
+\caption{Uniformity for abelian surfaces $A/K$ with $[K:\Q]\le d$ and $\End_{\overline K}(A)=\Z$ in the $(h(A),\ell)$ plane.
+(a)~Prior work gave height-dependent bounds under extra local hypotheses \cite{Lombardo16}, while height-free isogeny bounds alone
+leave the principal $\Sym^3$ normalizer open at arbitrarily large primes. (b)~In this paper, Corollary~\ref{cor:sym3global} eliminates
+the $\Sym^3$ class unconditionally above an explicit horizontal line linear in $d$, and Theorem~A yields a height-free threshold $B(d)$
+above which the mod-$\ell$ image always contains $\Sp_4(\F_\ell)$ (and equals $\GSp_4(\F_\ell)$ over $\Q$).}
+\label{fig:height-vs-prime}
+\end{figure}
+
+\subsection*{Main results}
+We solve Serre's uniformity question in dimension two over number fields of any fixed degree. In Figure~\ref{fig:height-vs-prime} we
+compare the height-dependent bounds of earlier work with the uniform horizontal cutoffs we prove here.
 
 \begin{theoremA}
 For every integer $d\ge1$ there is a constant $B(d)$ with the following property. Let $K$ be a number field with $[K:\Q]\le d$ and let
@@ -117,32 +140,117 @@ $A/K$ be an abelian surface with $\End_{\overline K}(A)=\Z$. Then for every prim
   \rhobar_{A,\ell}(\Gal(\overline K/K))\supseteq \Sp_4(\F_\ell).
 \]
 \end{theoremA}
+
 \begin{corollaryA}
 If $K=\Q$, then $\rhobar_{A,\ell}(\Gal(\Qbar/\Q))=\GSp_4(\F_\ell)$ for every prime $\ell>B(1)$.
 \end{corollaryA}
-\paragraph{Inputs treated as given.} Theorems~A, B and~C use, in sequence and only in \S\ref{sec:global}, \S\ref{sec:proofA}
-(for the polarization), \S\ref{sec:adelic} and \S\ref{sec:gl2}: the weak
-Bombieri--Lang conjecture in the form proved in \cite[Theorem~C(i) and Theorem~14.1]{OpenAIVojta}; the deduction of Coleman's
-endomorphism conjecture from it \cite[Theorem~1.2]{Goel104}; and R\'emond's height-free bound for minimal isogeny degrees under Coleman's
-conjecture \cite[Theorem~1.1]{Remond}. The exact statements are quoted in \S\ref{ssec:chain}. The local theorem
-(\S\ref{sec:sym3}) and its global corollary use none of these.
 
-\subsection*{Strategy}
-If the image $G$ does not contain $\Sp_4(\F_\ell)$, it lies in one of five classes of maximal subgroups (\S\ref{ssec:maximal}). In four
-of them a subgroup of index at most $3840$ either stabilizes a proper subspace of $A[\ell]$ or commutes with a non-scalar endomorphism
-of $A[\ell]$. The first gives an isogeny of $A$, the second the graph of an endomorphism inside $(A\times A)[\ell]$; in both cases
-R\'emond's height-free bound, applied over the corresponding extension of degree at most $3840$, bounds $\ell$ (\S\ref{sec:global}).
-The fifth class, the normalizer of a principal $\mathfrak{sl}_2$, is excluded locally (\S\ref{sec:sym3}). After passing to
-$L=K_v(A[3])$ for $v\mid\ell$, the abelian surface is semistable and the ramification index of $L$ is at most $d\,|\GL_4(\F_3)|$. A
-Galois image normalizing a principal $\mathfrak{sl}_2$ would give a Frobenius-stable integral copy of $\mathfrak{sl}_2$ in the endomorphisms
-of the mod-$\ell$ Breuil--Kisin module. The Frobenius would then be a scalar times a symmetric cube, so its elementary divisors would be
-in arithmetic progression. The Hodge type of an abelian surface forces them to be $(0,0,e,e)$, which is not.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig2_dimension_degree_map.pdf}
+\caption{Uniformity landscape by abelian-variety class and number-field degree $d$. (a)~Before this paper, uniform prime bounds over
+bounded-degree fields were known for non-CM elliptic curves under weak Bombieri--Lang \cite{Turcas}, while abelian surfaces,
+higher-dimensional $\GL_2$-type varieties, and generic abelian varieties of dimension $g\ge3$ remained open. (b)~Theorems~A, A$'$, B,
+and Corollary~\ref{cor:sym3global} resolve abelian surfaces ($g=2$) and Theorem~C resolves $\GL_2$-type varieties in every bounded
+dimension uniformly in $d$, while higher-dimensional generic abelian varieties ($g\ge3$, $\End_{\overline K}(A)=\Z$) remain open
+(Conjecture~\ref{conj:higher-dim}).}
+\label{fig:scope-map}
+\end{figure}
 
-\section{Inputs and the maximal subgroups of $\GSp_4(\F_\ell)$}\label{sec:inputs}
+\begin{table}[!b]
+\centering
+\caption{Comparison of prior milestones and the main results of this paper.}
+\label{tab:comparison}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+Setting & Reference & Uniformity & Main conclusion \\
+\midrule
+Elliptic curves ($g=1$) & Serre (1972) \cite{Serre72} & Depends on $E,K$ & $\rhobar_{E,\ell}(G_K)=\GL_2(\F_\ell)$ for $\ell\gg_{E,K}1$ \\
+Elliptic curves over $\Q$ & Mazur \cite{Mazur78}, Bilu--Parent \cite{BiluParent11} & Uniform over $\Q$ & Excludes Borel ($\ell>37$) and split Cartan \\
+Elliptic curves ($[K:\Q]\le d$) & \c{T}urca\c{s} (2026) \cite{Turcas} & Uniform in $d$ & $\supseteq\SL_2(\F_p)$ and adelic index under weak BL \\
+Abelian surfaces (fixed $A$) & Serre \cite{Serre86}, Dieulefait \cite{Dieulefait02} & Depends on $A,K$ & Open image for fixed $A$; explicit tests \\
+Abelian surfaces (explicit) & Lombardo (2016) \cite{Lombardo16} & Depends on $h(A)$ & Explicit bound under extra local hypotheses \\
+$\GL_2$-type over $\Q$ & Ghate--Parent (2012) \cite{GhateParent} & Question~1.2 open & Settled exceptional subgroups; posed Q1.2 \\
+\midrule
+Any abelian surface ($\Sym^3$) & \textbf{Thm.~\ref{thm:sym3-local}, Cor.~\ref{cor:sym3global}, Rem.~\ref{rem:gsp4-bound}} & \textbf{Explicit in $d$} & \textbf{Unconditional exclusion for $p>1+207360d$} \\
+Abelian surfaces ($\End_{\overline K}=\Z$) & \textbf{Theorem~A, Cor.~A$'$} & \textbf{Uniform in $d$} & \textbf{$\supseteq\Sp_4(\F_\ell)$ ($\ell>B(d)$); $=\GSp_4(\F_\ell)$ over $\Q$} \\
+$r$-tuples ($\End_{\overline K}=\Z$, geom.\ non-isog.) & \textbf{Theorem~B (\S\ref{sec:adelic})} & \textbf{Uniform in $d,r$} & \textbf{Adelic level $M(d,r)$ and bounded index} \\
+Simple non-CM ($\End_K^0=E$, $\dim\le g$) & \textbf{Theorem~C (\S\ref{sec:gl2})} & \textbf{Uniform in $d,g$} & \textbf{Projective image $\supseteq\mathrm{PSL}_2(\F_p)$; answers Q1.2} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
+We prove three companion results alongside Theorem~A. First, we rule out the symmetric-cube class unconditionally and explicitly.
+For any abelian surface $A/K$ over a field of degree at most $d$, with no assumption on $\End_{\overline K}(A)$, we show in
+Corollary~\ref{cor:sym3global} that the mod-$p$ image cannot normalize a principal $\mathfrak{sl}_2$ once
+$p>1+2d\,|\GL_4(\F_3)|$ (and Remark~\ref{rem:gsp4-bound} lowers the threshold to $p>1+207360d$). We derive this from a local
+theorem (Theorem~\ref{thm:sym3-local}) for semistable abelian surfaces over a $p$-adic field of ramification index $e$ with
+$p>\max\{7,2e+1\}$. That local proof uses an integral Breuil--Kisin argument and requires none of our global inputs.
+
+Second, we extend uniformity to all prime powers and to tuples of surfaces at once. In Section~\ref{sec:adelic} we prove Theorem~B:
+given $r$ pairwise geometrically non-isogenous abelian surfaces with $\End_{\overline K}(A_i)=\Z$ over a field of degree at most $d$,
+we find a level $M(d,r)$ such that the closed commutator subgroup of the adelic image contains the principal congruence subgroup of
+level $M(d,r)$ in the product of integral symplectic groups. Consequently the full adelic image has index bounded purely in terms
+of $d$ and $r$ inside the integral similitude group with common multiplier.
+
+Third, we apply the same global method to abelian varieties of $\GL_2$-type in arbitrary bounded dimension. In Section~\ref{sec:gl2}
+we prove Theorem~C: if $A/K$ is a simple non-CM abelian variety of dimension at most $g$ over a field of degree at most $d$, and
+$\End_K(A)\otimes\Q$ is a number field of degree $\dim A$, then for every $p>B(d,g)$ and every prime $\mathfrak p\mid p$, the
+projective image on $A[\mathfrak p]$ contains $\mathrm{PSL}_2(\F_p)$. Over $\Q$, we thus answer Question~1.2 of Ghate and Parent
+\cite{GhateParent}. We summarize all four results beside earlier milestones in Figure~\ref{fig:scope-map} and
+Table~\ref{tab:comparison}.
+
+\subsection*{Inputs and idea of the proof}
+Our global arguments combine three external results in sequence: the weak Bombieri--Lang conjecture in the
+form proved in \cite[Theorem~C(i) and Theorem~14.1]{OpenAIVojta}, the deduction of Coleman's endomorphism conjecture from it
+\cite[Theorem~1.2]{Goel104}, and R\'emond's height-free bound for minimal isogeny degrees under Coleman's conjecture
+\cite[Th\'eor\`eme~1.1]{Remond}. We quote their exact statements in Section~\ref{ssec:chain}. We use this chain only in
+Sections~\ref{sec:global}, \ref{sec:proofA} (for the polarization), \ref{sec:adelic}, and~\ref{sec:gl2}; the local argument in
+Section~\ref{sec:sym3} uses none of it.
+
+To prove Theorem~A, we use the classification of maximal subgroups of $\GSp_4(\F_\ell)$ for $\ell>7$ (Section~\ref{ssec:maximal}).
+If the image $G$ does not contain $\Sp_4(\F_\ell)$, it falls into one of five classes. In four of them, we pass to a subgroup of
+index at most $3840$ that either fixes a proper subspace of $A[\ell]$ or commutes with a non-scalar endomorphism of $A[\ell]$. A
+stable subspace gives a degree-$\ell^k$ isogeny of $A$, and a commuting endomorphism gives a graph subgroup inside $(A\times A)[\ell]$.
+We apply R\'emond's isogeny bound over the corresponding extension of degree at most $3840$, which rules out all four classes once
+$\ell>B_1(d)$ (Section~\ref{sec:global}).
+
+We exclude the fifth class, the normalizer of a principal $\mathfrak{sl}_2$, by a local argument in Section~\ref{sec:sym3}. At a
+place $v\mid\ell$ we pass to $L=K_v(A[3])$, where $A$ becomes semistable with ramification index at most $d\,|\GL_4(\F_3)|$. If the
+Galois image normalizes a principal $\mathfrak{sl}_2$, we transport its trace-orthogonal projector to the mod-$\ell$ Breuil--Kisin
+module and show that it stays integral once $\ell>2e+1$. After an integral change of basis, the Kisin Frobenius must be a scalar
+multiple of a symmetric cube, so its $u$-adic Smith exponents form an arithmetic progression. Yet the Hodge type of an abelian
+surface forces those exponents to be $(0,0,e,e)$, which is never an arithmetic progression for $e\ge1$.
+
+In Section~\ref{sec:inputs} we set out the uniformity chain and subgroup classification, in Section~\ref{sec:global} we prove the
+subspace and graph bounds, in Section~\ref{sec:sym3} we establish the Breuil--Kisin obstruction, and in Section~\ref{sec:proofA} we
+assemble Theorem~A and Corollary~A$'$. We prove Theorems~B and~C in Sections~\ref{sec:adelic} and~\ref{sec:gl2}, and we collect four
+open problems in Section~\ref{sec:discussion}. Following standard usage, we write $p$ for the prime in Sections~\ref{sec:sym3}
+and~\ref{sec:gl2}, and $\ell$ elsewhere.
+
+In an earlier preprint \cite{Turcas}, \c{T}urca\c{s} proved that, under the weak Bombieri--Lang conjecture, the mod-$p$ Galois image
+of a non-CM elliptic curve over a number field of degree at most $d$ contains $\SL_2(\F_p)$ for all sufficiently large primes $p$
+\cite[Theorem~1.3]{Turcas}. The two papers overlap only in dimension one, where the $g=1$ case of Theorem~C recovers this containment
+because $\SL_2(\F_p)$ is perfect for $p\ge5$. For elliptic curves, \c{T}urca\c{s} derives the result directly from the weak
+Bombieri--Lang conjecture over $\Q(\zeta_{29})$ via points on a Siegel modular threefold, bypassing Coleman's conjecture and
+R\'emond's theorem; in that setting he also obtains full $\GL_2(\F_p)$-surjectivity at unramified primes, uniform bounds on prime and
+cyclic isogenies, and a uniform bound on the adelic index of a single curve. Our results go beyond elliptic curves in four directions.
+Theorem~A and Corollary~A$'$ solve Serre's uniformity question for abelian surfaces with $\End_{\overline K}(A)=\Z$, a case not
+treated in \cite{Turcas}. In Section~\ref{sec:sym3} we exclude the principal symmetric-cube subgroup unconditionally for every
+abelian surface, with an explicit prime bound linear in $d$. Theorem~B bounds the adelic level and index uniformly for $r$-tuples of
+pairwise geometrically non-isogenous abelian surfaces, and Theorem~C establishes uniform large projective images for simple non-CM
+abelian varieties of $\GL_2$-type of arbitrary bounded dimension.
+
+\section{Inputs and the maximal subgroups of \texorpdfstring{$\GSp_4(\F_\ell)$}{GSp4(Fl)}}\label{sec:inputs}
+
+This section collects the two ingredients behind our global argument. Subsection~\ref{ssec:chain} recalls the three-step chain giving
+height-free minimal isogeny bounds, and Subsection~\ref{ssec:maximal} reduces every proper subgroup of $\GSp_4(\F_\ell)$ not
+containing $\Sp_4(\F_\ell)$ to five concrete possibilities.
 
 \subsection{The uniformity chain}\label{ssec:chain}
-We use three published or posted results in sequence. We treat all three as given.
+We combine three external results in sequence to turn the existence of a prime-degree isogeny into a height-free bound on $\ell$.
 
 \begin{theorem}[{\cite[Theorem~14.1, with \S1.3 for the descent to $K$, and Theorem~C(i)]{OpenAIVojta}}]\label{thm:chain-vojta}
 Let $K$ be a finitely generated field of characteristic zero and let $X/K$ be a geometrically integral projective variety of general
@@ -192,7 +300,7 @@ So there is a $K$-isogeny $A\to A^\vee$ of degree at most $c(d,2)$, as used at t
 Theorem~\ref{thm:chain-remond}(1) gives a polarization of bounded degree directly.
 \end{remark}
 
-\subsection{Maximal subgroups of $\GSp_4(\F_\ell)$}\label{ssec:maximal}
+\subsection{Maximal subgroups of \texorpdfstring{$\GSp_4(\F_\ell)$}{GSp4(Fl)}}\label{ssec:maximal}
 Write $Z=\F_\ell^\times\cdot\mathrm{Id}$ for the scalars, $\mathrm{mult}\colon\GSp_4(\F_\ell)\to\F_\ell^\times$ for the multiplier, and
 $P\colon\GSp_4(\F_\ell)\to\mathrm{PGSp}_4(\F_\ell)$ for the projection. The Aschbacher classes $\mathcal C_1,\mathcal C_2,\mathcal C_3$
 are as in \cite[Definition~3.1]{Lombardo16}:
@@ -225,6 +333,29 @@ Let $\ell>7$ and let $G\subseteq\GSp_4(\F_\ell)$ be a subgroup with $G\not\supse
 \item $|PG|\le M$.
 \end{enumerate}
 \end{lemma}
+
+Table~\ref{tab:maximal-classes} summarizes the five alternatives of Lemma~\ref{fact:maximal} together with the mechanism used to
+eliminate each one in Sections~\ref{sec:global}--\ref{sec:proofA}.
+
+\begin{table}[ht]
+\centering
+\caption{The five cases of Lemma~\ref{fact:maximal} for a subgroup $G\subseteq\GSp_4(\F_\ell)$ ($\ell>7$) not containing $\Sp_4(\F_\ell)$, and how each is excluded.}
+\label{tab:maximal-classes}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+Case & Subgroup type & Index $[K':K]$ & Invariant object & Elimination method \\
+\midrule
+(i) & Reducible ($\mathcal C_1$) & $1$ & Proper subspace of $A[\ell]$ & Subspace trick on $A$ (Lem.~\ref{lem:subspace}) \\
+(ii) & Imprimitive ($\mathcal C_2$) & $\le 2$ & Proper subspace of $A[\ell]$ & Subspace trick on $A$ (Lem.~\ref{lem:subspace}) \\
+(iii) & Extension-field ($\mathcal C_3$) / quadric & $\le 4$ & Non-scalar endomorphism & Graph trick on $A^2$ (Lem.~\ref{lem:graph}) \\
+(v) & Bounded projective ($|PG|\le 3840$) & $\le 3840$ & Scalar action ($G'\subseteq Z$) & Subspace/graph trick (Prop.~\ref{prop:global}) \\
+(iv) & \textbf{Principal $\Sym^3$ ($\mathcal S$)} & \textbf{Local $K_v(A[3])$} & \textbf{Principal $\mathfrak{sl}_2\subset\mathfrak{sp}_4$} & \textbf{Breuil--Kisin (unconditional, \S\ref{sec:sym3})} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{proof}
 First, $ZG\not\supseteq\Sp_4(\F_\ell)$. Indeed, $Z$ is central, so $[ZG,ZG]=[G,G]\subseteq G$. If $ZG\supseteq\Sp_4(\F_\ell)$, then, since
 $\Sp_4(\F_\ell)$ is perfect, $\Sp_4(\F_\ell)\subseteq[ZG,ZG]\subseteq G$, a contradiction. Each of (i)--(v) holds for $G$ as soon as it
@@ -250,7 +381,7 @@ $H=G\cap\Sp_4(\F_\ell)\subsetneq\Sp_4(\F_\ell)$. Each of (i)--(v) for $H$ implie
 
 The image of $H$ in $\mathrm{PSp}_4(\F_\ell)$ is proper. Otherwise $\{\pm1\}\cdot H=\Sp_4(\F_\ell)$, and then
 $\Sp_4(\F_\ell)=[\Sp_4(\F_\ell),\Sp_4(\F_\ell)]\subseteq[H,H]\subseteq H$. So the image lies in a maximal subgroup of
-$\mathrm{PSp}_4(\F_\ell)$. Mitchell's classification \cite{Mitchell}, as restated in \cite[\S2.1, p.~4]{Dieulefait02} for odd $\ell$, says
+$\mathrm{PSp}_4(\F_\ell)$. Mitchell's classification \cite{Mitchell}, as restated in \cite[\S2.1]{Dieulefait02} for odd $\ell$, says
 that such a subgroup, acting on $\mathbb P^3$ with the invariant linear complex given by the symplectic form, is one of the following:
 \begin{enumerate}[label=(\arabic*)]
 \item a group with an invariant point and plane;
@@ -291,10 +422,15 @@ We translate each case.
 \item In cases (7) and (8) the projective image has order at most $\max(16\cdot120,\,2520)=2520\le3840$, which is (v).
 \end{itemize}
 So $H$, and hence $G=ZH$, satisfies one of (i)--(v) with $M=3840$. (The index in (ii) is at most $2$ and in (iii) at most $4$.) For a
-modern restatement of the list of maximal subgroups of $\Sp_4(\F_\ell)$, $\ell>7$, see also \cite[Remark~3.5 and Table~2, p.~13]{LombardoVerzobio}.
+modern restatement of the list of maximal subgroups of $\Sp_4(\F_\ell)$, $\ell>7$, see also \cite[Remark~3.5 and Table~2]{LombardoVerzobio}.
 \end{proof}
 
 \section{The global step}\label{sec:global}
+
+We now show that the height-free isogeny bound of Corollary~\ref{cor:isogeny} rules out the two geometric obstructions arising from
+cases (i), (ii), (iii), and (v) of Lemma~\ref{fact:maximal}---namely proper stable subspaces and non-scalar commuting endomorphisms---over
+every bounded-degree extension of $K$.
+
 In this section $K$ is a number field with $[K:\Q]\le d$ and $A/K$ is an abelian surface with $\End_{\overline K}(A)=\Z$. For a finite
 extension $K'/K$ we have $\End_{K'}(A)=\Z$ and $\End_{K'}(A^2)=M_2(\Z)$. For a prime $\ell$ let $G'=\rhobar_{A,\ell}(G_{K'})$ act on
 $V=A[\ell]\cong\F_\ell^4$.
@@ -358,6 +494,10 @@ obstruction of \S\ref{sec:sym3} does not use it.
 \newcommand{\locS}{\mathfrak S}
 \newcommand{\loch}{\mathfrak h}
 \newcommand{\locp}{\varphi}
+
+In this local $p$-adic section we write $p$ for the residual prime (applied with $p=\ell$ in Section~\ref{sec:proofA}). Because
+Raynaud's tame inertia weights can already form an arithmetic progression $(0,1,2,3)$ once the ramification index reaches $e=3$,
+semisimplification erases the obstruction; working integrally on the full Breuil--Kisin module is essential.
 
 A principal $\mathfrak{sl}_2$ on a four-dimensional space is a Lie
 subalgebra of its endomorphisms which in some basis is the image of
@@ -472,8 +612,8 @@ space of solution rows $c$ over $F^{\rm sep}$ of
 $\locp(c)=cB$. The action on this separable closure identifies
 $G_{L_\infty}$ with $\operatorname{Gal}(F^{\rm sep}/F)$ by the
 field-of-norms theorem, as in Fontaine's equivalence
-\cite[Proposition~4.1.5 and proof, p.~10]{Bartlett}. The setup there
-allows arbitrary $e$ \cite[\S1.1, p.~3]{Bartlett}.
+\cite[Proposition~4.1.5 and proof]{Bartlett}. The setup there
+allows arbitrary $e$ \cite[\S1.1]{Bartlett}.
 
 Put the reductions of a basis of forms in the rows of $C$. Any shortest
 linear dependence of the rows over $F^{\rm sep}$, normalized to have a
@@ -490,7 +630,8 @@ module. The assertion on the determinant of the lattice follows without
 any restriction on the degree of this polarization. The rank-one Kisin
 module for the cyclotomic character has Frobenius $E(u)/c_0$ with
 $pc_0=E(0)$ \cite[before Lemma~3.1.2, p.~7, and Example~3.2.3,
-p.~13]{LiuKisin}. Let $z\ne0$ be the corresponding reduced solution.
+p.~13]{LiuKisin} (see also \cite[Example~2.3.5]{LiuLimit}).
+Let $z\ne0$ be the corresponding reduced solution.
 The two scalars $\det C$ and $z^2$ transform under the same character,
 so $a=(\det C)/z^2$ belongs to $F^\times$. Taking valuations in their
 Frobenius equations gives
@@ -543,6 +684,20 @@ which differs from the monomial basis by unit factors.
 \end{proof}
 
 \subsection{Transport of the projector}
+
+Figure~\ref{fig:smith-exponents} illustrates the final Smith-exponent contradiction in the proof of Theorem~\ref{thm:sym3-local}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{fig3_smith_exponents.pdf}
+\caption{The Smith-exponent obstruction in the proof of Theorem~\ref{thm:sym3-local} (for $p>\max\{7,2e+1\}$). A height-one Breuil--Kisin lattice for a
+semistable abelian surface has mod-$p$ Frobenius Smith exponents $(0,0,e,e)$ (green step). By contrast, a Frobenius normalizing a
+principal $\mathfrak{sl}_2$ factors as $B'=c\,\Sym^3(g)$ over $F'$, forcing its Smith exponents to lie on a straight line of constant
+slope $a_2-a_1$ (red); matching the endpoints $0$ and $e$ already forces gaps of $\frac{1}{3}e>0$ at $j=2,3$ even before requiring
+$a_2-a_1\in\Z$.}
+\label{fig:smith-exponents}
+\end{figure}
+
 \begin{proof}[Proof of Theorem~\ref{thm:sym3-local}]
 First assume the principal algebra is defined over $\mathbb F_p$.
 On the dual representation take its negative transpose, again
@@ -609,8 +764,8 @@ the contradiction.
 
 \begin{corollary}\label{cor:sym3global}
 Let $[K:\mathbb Q]\le d$ and let $A/K$ be an abelian surface.
-For $p>1+2d\,|\locGL_4(\mathbb F_3)|$ its residual image cannot
-normalize a principal $\mathfrak{sl}_2$.
+For $p>1+2d\,|\locGL_4(\mathbb F_3)|$ its mod-$p$ Galois image cannot
+normalize a principal $\mathfrak{sl}_2$ (even over $\overline{\mathbb F}_p$).
 \end{corollary}
 \begin{proof}
 At a place $v\mid p$ take $L=K_v(A[3])$. Raynaud's semistable
@@ -621,8 +776,8 @@ Restricting preserves the putative invariant algebra, contradicting
 Theorem~\ref{thm:sym3-local}.
 \end{proof}
 
-\begin{remark}
-The conclusion already holds for $p>1+207360d$. Indeed
+\begin{remark}\label{rem:gsp4-bound}
+The bound in Corollary~\ref{cor:sym3global} can be sharpened to $p>1+207360d$. Indeed
 $[K_v(A[3]):K_v]\le|\operatorname{GSp}_4(\mathbb F_3)|=103680$
 even without a polarization of degree prime to three. Divide the
 alternating pairing of a polarization on $T_3 A$ by the largest power
@@ -641,12 +796,12 @@ at most $2\cdot|\operatorname{SL}_2(\mathbb F_3)|^2\cdot3^4
 \section{Proof of Theorem A}\label{sec:proofA}
 
 Throughout, $V=A[\ell]$ with its $\F_\ell$-linear action of $G_K=\Gal(\overline K/K)$, and $G=\rhobar_{A,\ell}(G_K)\subseteq\GSp(V)$ for
-the Weil pairing attached to a polarization of degree prime to $\ell$, which exists for $\ell$ large by the following remark.
+the Weil pairing attached to a polarization of degree prime to $\ell$, which exists for $\ell$ large as we now verify.
 Since $\End_{\overline K}(A)=\Z$, the N\'eron--Severi group of $A_{\overline K}$ has rank one, so $\mathrm{Hom}_{\overline K}(A,A^\vee)=\Z\lambda_0$
 for a primitive polarization $\lambda_0$, which is Galois-invariant (Galois preserves ampleness) and hence defined over $K$. By the
 height-free isogeny bound (\S\ref{sec:inputs}) there is a $K$-isogeny $A\to A^\vee$ of degree at most $c(d,2)$; it equals $n\lambda_0$, so
 $\deg\lambda_0\le c(d,2)$. For $\ell>c(d,2)$ the pairing $e_{\lambda_0}$ on $A[\ell]$ is perfect and $G\subseteq\GSp(V,e_{\lambda_0})$.
-(R\'emond's Theorem~1.1(2) covers every $A'$ isogenous to $A$ over $K$, in particular $A'=A^\vee$; see Remark~\ref{rem:dual}.)
+(R\'emond's Th\'eor\`eme~1.1(2) covers every $A'$ isogenous to $A$ over $K$, in particular $A'=A^\vee$; see Remark~\ref{rem:dual}.)
 For a finite extension $K'/K$ write $G_{K'}$ for the corresponding open subgroup and $G'=\rhobar_{A,\ell}(G_{K'})$.
 
 \paragraph{Step 1: the bounded-index reductions.}
@@ -658,7 +813,7 @@ following holds:
 \item $G$ has a subgroup of index at most $4$ that commutes with a non-scalar $\F_\ell$-linear endomorphism of $V$ (extension-field
   classes, and the classes preserving a quadric up to scalars, via $T=J^{-1}Q$);
 \item $G$ normalizes a principal $\mathfrak{sl}_2\subset\mathfrak{sp}(V\otimes\overline{\F}_\ell)$ (the symmetric-cube class);
-\item the image of $G$ in $\mathrm{PGSp}(V)$ has order at most an absolute constant $M$; then $G\cap\F_\ell^\times$ has index at most
+\item the image of $G$ in $\mathrm{PGSp}(V)$ has order at most an absolute constant $M$; then $G\cap Z$ has index at most
   $M$ and acts by scalars.
 \end{enumerate}
 In cases (i), (ii), (iii) and (v) there is an extension $K'/K$ with $[K':K]\le D:=\max(4,M)$ such that $G'$ either stabilizes a proper
@@ -727,15 +882,22 @@ this definition still uses the actual Tate lattices. Let $\Gamma\subset
 \adG$ be the adelic image of $G_K$, and $\Delta$ its closed commutator
 subgroup.
 
-\medskip\noindent\textbf{Theorem B.}
-\emph{For every $d,r\ge1$ there is a positive integer $M=M(d,r)$ such
-that for all the above tuples with $[K:\adQ]\le d$,}
+\begin{theoremB}
+For every $d,r\ge1$ there is a positive integer $M=M(d,r)$ such
+that for all the above tuples with $[K:\adQ]\le d$,
 \[
              \prod_\ell\adS_\ell(v_\ell(M))\ \subseteq\ \Delta .
 \]
-\emph{In particular $[\adG:\Gamma]$ is bounded in terms of $d,r$ alone.
+In particular $[\adG:\Gamma]$ is bounded in terms of $d,r$ alone.
 The same holds for each local index in the group of integral
-similitudes with common multiplier.}
+similitudes with common multiplier.
+\end{theoremB}
+
+We prove Theorem~B in four steps. In Subsection~6.1 we extend the subspace and graph bounds to mod-$\ell^n$ torsion, and in
+Subsection~6.2 we treat all large primes using Steinberg's automorphism classification, Goursat's lemma, and $\ell$-adic lifting. In
+Subsection~6.3 we fix a single prime $\ell$ (including $\ell=2$) and establish uniform congruence depth by compactness, Liu's limit
+theorem for torsion semistable representations, and the Hodge--Tate grading. In Subsection~6.4 we assemble the small and large primes
+into the adelic bound.
 
 \subsection{Two consequences of bounded isogenies}
 
@@ -768,8 +930,8 @@ fourfold. Hence $\ell^{8n}\le C\ell^{4n}$.
 
 We claim that the projection $\Delta_\ell$ of $\Delta$ equals
 $\adS_\ell$ for all sufficiently large $\ell$, uniformly for the tuples.
-Take $\ell\ge5$ above the bounds in Theorem~A and the polarization
-degree bound. Modulo $\ell$ the commutator projects onto every
+Take $\ell\ge5$ above the bounds in Theorem~A, the polarization
+degree bound, and $C^{1/4}$ for $D=2$ from Subsection~6.1. Modulo $\ell$ the commutator projects onto every
 $\adSp_4(\adF_\ell)$, by perfectness. We use the classical facts that
 this group is perfect, simple modulo its scalar center, and every
 automorphism of its projective quotient is induced by a similitude.
@@ -862,10 +1024,12 @@ reductive. Its connected center acts by scalars, equal on the
 different factors because their squares are the common multiplier.
 
 \paragraph{The Hodge--Tate constraint on the limit.}
+To rule out a principal $\mathfrak{sl}_2$ factor in characteristic zero, we now run the Hodge--Tate counterpart of the mod-$p$
+Breuil--Kisin argument from Section~\ref{sec:sym3}.
 For each tuple choose a place over $\ell$ and pass locally to the
 field obtained by adjoining all $3$-torsion of all factors, using
 $4$-torsion instead if $\ell=3$. Raynaud's criterion
-\cite[Theorem~3.5]{SilverbergZarhin} gives semistability.
+\cite[Theorem~3.5]{SilverbergZarhin} (see also \cite[Expos\'e~IX, Proposition~4.7]{SGA7}) gives semistability.
 The local degrees are bounded, so we may identify a subsequence of
 these fields with a fixed finite extension $L/\adQ_\ell$. There are
 only finitely many continuous homomorphisms from $G_L$ to any given
@@ -937,7 +1101,7 @@ the adjoint over $\adQ_\ell$.
 
 Let $W$ be the $\adQ_\ell$-span of the logarithms of
 $C_H\cap\adS_\ell(2)$. It is stable under conjugation by $H$
-and therefore by $J$. Its projection to every factor is nonzero,
+and therefore by $J$ (stabilizing a subspace is a Zariski-closed condition). Its projection to every factor is nonzero,
 since otherwise the commutator would have finite projection there,
 whereas its Zariski closure contains the derived group of $J$
 by density and the commutator morphism. Hence $W=\ads$, since
@@ -1021,25 +1185,33 @@ Together with the containment this proves Theorem~B.
 \newcommand{\gpQ}{\mathbb Q}
 \newcommand{\gpZ}{\mathbb Z}
 
+A simple abelian variety $A/K$ is of $\gpGL_2$-type if $\gpEnd_K(A)\otimes\gpQ$ is a number field $E$ of degree $\dim A$; over
+$\gpQ$, these are, up to $\gpQ$-isogeny, precisely the simple abelian varieties attached to weight-two modular newforms. Following
+\cite{GhateParent}, we write $p$ for the rational prime throughout this section.
+
 This application uses the uniform arithmetic inputs of
 Section~\ref{sec:inputs} in arbitrary dimension.
 An abelian variety is of CM type if its geometric rational
 endomorphism algebra contains a commutative semisimple algebra of
 dimension twice the dimension of the variety.
 
-\medskip\noindent\textbf{Theorem C.}
-\emph{Given $d,g\ge1$, there exists $B(d,g)$ with the following
+\begin{theoremC}
+Given $d,g\ge1$, there exists $B(d,g)$ with the following
 property. Let $[K:\gpQ]\le d$ and let $A/K$ be a simple non-CM
 abelian variety of dimension at most $g$ such that
 $E=\gpEnd_K(A)\otimes\gpQ$ is a number field of degree $\dim A$.
 For every $p>B(d,g)$ and every prime $\mathfrak p$ of $E$ above $p$,
 the projective image on $A[\mathfrak p]$ contains
-$\gpPSL_2(\gpF_p)$ after a choice of basis over the residue field.}
+$\gpPSL_2(\gpF_p)$ after a choice of basis over the residue field.
+\end{theoremC}
 
-For $K=\gpQ$ this answers \cite[Question~1.2, p.~3]{GhateParent}.
+For $K=\gpQ$ this answers \cite[Question~1.2]{GhateParent}.
 We work with the endomorphism ring over the ground field in the
 statement. It can grow over extensions, which is why the argument
-below keeps track of all multiplicities.
+below keeps track of all multiplicities. We first rule out
+one-dimensional residual constituents over bounded-degree extensions;
+Dickson's classification of subgroups of $\gpPGL_2$ will then force
+the projective image on $A[\mathfrak p]$ to contain $\gpPSL_2(\gpF_p)$.
 
 \begin{lemma}\label{lem:gpnocharacters}
 Fix a bound on the dimension and on the degree of the number field
@@ -1146,7 +1318,7 @@ $g$ and the isogeny bounds through dimension $2g$, both for field
 degrees at most $60d$.
 
 Take $p>5$. In Dickson's classification
-\cite[Theorem~D, pp.~4--5]{Faber}, a cyclic or dihedral
+\cite[Theorem~D]{Faber}, a cyclic or dihedral
 projective image preserves a line over the algebraic closure
 after passing to a subgroup of index at most two. The Klein four
 group likewise has a cyclic subgroup of index two. A group with a
@@ -1161,55 +1333,136 @@ divisor $s$ of the residue degree. Both contain the asserted group.
 \end{proof}
 \endgroup
 
-\section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+\section{Discussion}\label{sec:discussion}
 
-\begin{thebibliography}{99}
-\bibitem{Serre72} J.-P. Serre, Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques, Invent. Math. 15 (1972), 259--331.
-\bibitem{Mazur78} B. Mazur, Rational isogenies of prime degree, Invent. Math. 44 (1978), 129--162.
-\bibitem{BiluParent11} Yu. Bilu and P. Parent, Serre's uniformity problem in the split Cartan case, Ann. of Math. 173 (2011), 569--584.
-\bibitem{MasserWustholz93} D. Masser and G. W\"ustholz, Galois properties of division fields of elliptic curves, Bull. London Math. Soc. 25 (1993), 247--254.
-\bibitem{Mitchell} H. H. Mitchell, The subgroups of the quaternary abelian linear group, Trans. Amer. Math. Soc. 15 (1914), no.~4, 379--396.
-\bibitem{Lombardo16} D. Lombardo, Explicit surjectivity of Galois representations for abelian surfaces and $\GL_2$-varieties, J. Algebra 460 (2016), 26--59; arXiv:1411.1703.
-\bibitem{Dieulefait02} L. V. Dieulefait, Explicit determination of the images of the Galois representations attached to abelian surfaces with $\End(A)=\Z$, Experiment. Math. 11 (2002), no.~4, 503--512; arXiv:math/0110340.
-\bibitem{Remond} G. R\'emond, Conjectures uniformes sur les vari\'et\'es ab\'eliennes, Q. J. Math. 69 (2018), no.~2, 459--486.
-\bibitem{Goel104} D. Goel, Weak Bombieri--Lang implies Coleman's endomorphism conjecture in every dimension, preprint (2026), Hexagon 2612.01578v1, \href{https://doi.org/10.5281/zenodo.25142581}{doi:10.5281/zenodo.25142581}
-\bibitem{OpenAIVojta} OpenAI, Vojta's conjecture and strong Bombieri--Lang, preprint, December 11, 2026,
-\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
-\bibitem{Turcas} G. C. \c{T}urca\c{s}, On Serre's uniformity question and the Bombieri--Lang conjecture, arXiv:2612.13015 (2026).
-\bibitem{LombardoVerzobio} D. Lombardo and M. Verzobio, On the local-global principle for isogenies of abelian surfaces, Selecta Math. (N.S.) 30 (2024), Paper No.~18; arXiv:2206.15240.
+Having solved Serre's uniformity question in dimension two and removed the symmetric-cube obstruction unconditionally, we now state
+four open problems that our results point toward.
+
+\begin{conjecture}[Higher-dimensional uniformity]\label{conj:higher-dim}
+For every pair of integers $d,g\ge1$ there exists a constant $B(d,g)$ such that, for every number field $K$ with $[K:\Q]\le d$ and
+every abelian variety $A/K$ of dimension $g$ whose Mumford--Tate group is $\GSp_{2g}$, we have
+$\rhobar_{A,\ell}(\Gal(\overline K/K))\supseteq\Sp_{2g}(\F_\ell)$ for every prime $\ell>B(d,g)$.
+\end{conjecture}
+
+For $g=2$, $g=3$, and every odd $g$, the Mumford--Tate group equals $\GSp_{2g}$ whenever $\End_{\overline K}(A)=\Z$. At $g=4$,
+Mumford's fourfolds have trivial geometric endomorphism ring yet smaller Mumford--Tate group, so we must assume the Mumford--Tate
+hypothesis once $g\ge4$. Dimension $g=3$ already brings a new obstruction beyond Section~\ref{sec:sym3}. We can extend the global
+isogeny bounds of Section~\ref{sec:global} directly to $g=3$, and our Breuil--Kisin Smith-exponent argument still kills the principal
+symmetric-fifth subgroup $\Sym^5(\SL_2)$, because no six-term arithmetic progression equals $(0,0,0,e,e,e)$ for $e\ge1$. What
+survives both methods is the Aschbacher tensor-product class $\mathcal C_4$, realized by $\Sp_2\otimes\mathrm{O}_3\subset\Sp_6$. It
+acts absolutely irreducibly with scalar commutant, and its Hodge--Tate grading $\operatorname{diag}(1,t)\otimes I_3$ matches the
+weights $(0,0,0,1,1,1)$. Excluding $\mathcal C_4$ uniformly will require new global or $p$-adic Hodge-theoretic ideas.
+
+\begin{conjecture}[Effective uniformity for abelian surfaces]\label{conj:effective}
+In Theorem~A, the constant $B(d)$ is effectively computable in terms of $d$. In particular, there is an explicit constant $B(1)$ such
+that every abelian surface $A/\Q$ with $\End_{\Qbar}(A)=\Z$ satisfies $\rhobar_{A,\ell}(\Gal(\Qbar/\Q))=\GSp_4(\F_\ell)$ for all
+primes $\ell>B(1)$.
+\end{conjecture}
+
+In Remark~\ref{rem:gsp4-bound} we already obtain an explicit local cutoff $\ell>1+207360d$ that grows linearly in $d$. The sole
+ineffective step in Theorem~A is the global bound $B_1(d)$, which comes from R\'emond's isogeny theorem and the weak Bombieri--Lang
+conjecture. If we had an effective form of Coleman's and R\'emond's bounds, or a direct analysis of rational points on the relevant
+Siegel modular threefolds, Theorem~A would become completely effective.
+
+\begin{question}[Joint-prime and adelic uniformity for non-generic abelian surfaces]\label{q:non-generic}
+For abelian surfaces $A/K$ with $[K:\Q]\le d$ whose geometric endomorphism ring is larger than $\Z$, is there a uniform bound
+depending only on $d$ on the index of the full adelic Galois image inside the corresponding integral Mumford--Tate group?
+\end{question}
+
+We cover $\End_{\overline K}(A)=\Z$ in Theorems~A and~B, and in Theorem~C we obtain large projective images at each prime
+$\mathfrak p\mid p$ separately for simple non-CM $\GL_2$-type varieties (including abelian surfaces with real multiplication over
+$K$). For indefinite quaternionic multiplication, passing to a bounded-degree extension where all endomorphisms are defined splits
+$A[p]$ into two isomorphic two-dimensional representations, so Lemma~\ref{lem:gpnocharacters} and Dickson's classification already
+yield large single-prime images. By contrast, simultaneous independence across distinct places $\mathfrak p_1,\mathfrak p_2\mid p$
+for split primes in real multiplication, as well as uniform adelic index bounds across all non-generic endomorphism types (real
+multiplication, twisted real multiplication, and quaternionic multiplication), remain open.
+
+\begin{question}[Optimal local threshold for the symmetric-cube obstruction]\label{q:local-threshold}
+Can we sharpen the local bound $p>\max\{7,2e+1\}$ in Theorem~\ref{thm:sym3-local} for semistable abelian surfaces over $L/\Q_p$ of
+ramification index $e$, and does a principal $\mathfrak{sl}_2$ normalizer occur at small ratios $p/e$ where our Breuil--Kisin
+integrality inequality fails?
+\end{question}
+
+Globally, Grothendieck's $\ell$-adic monodromy theorem and Minkowski's bound already limit the tame ramification of a minimal
+semistable extension of an abelian surface, so the decisive bottleneck in our local method is the linear slope $p>2e+1$ in
+Theorem~\ref{thm:sym3-local}. At $e=3$ the semisimplified Raynaud weights already allow a symmetric-cube action, showing that an
+integral argument is genuinely needed; we ask whether sharper integral Breuil--Kisin bounds lower the threshold $2e+1$ or settle the
+small primes $p\le 7$.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}\raggedright
 \bibitem{Bartlett}
-R. Bartlett, \emph{Inertial and Hodge--Tate weights of crystalline representations},
-arXiv:1811.10260v2, 2019.
-\bibitem{Gunton}
-C. Gunton, \emph{Semistable abelian varieties and maximal torsion
-$1$-crystalline submodules}, J. Th\'eor. Nombres Bordeaux \textbf{33}
-(2021), 39--81.
-\bibitem{LiuKisin}
-T. Liu, \emph{A note on lattices in semi-stable representations},
-Math. Ann. \textbf{346} (2010), 117--138.
-Numbering and pages refer to the author's revised manuscript,
-\url{https://www.math.purdue.edu/~tongliu/pub/latticesnew2.pdf}
-\bibitem{SilverbergZarhin}
-A. Silverberg and Yu. G. Zarhin, \emph{Semistable reduction and torsion
-subgroups of abelian varieties}, Ann. Inst. Fourier (Grenoble)
-\textbf{45} (1995), 403--420.
-\bibitem{LiuLimit}
-T. Liu, \emph{Torsion $p$-adic Galois representations and a conjecture of Fontaine},
-Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{40} (2007), 633--674.
-See also the errata in \cite{LiuKisin}.
+R. Bartlett, \emph{Inertial and Hodge--Tate weights of crystalline representations}, Math. Ann. \textbf{376} (2020), no.~1--2,
+645--681; arXiv:1811.10260v2.
+\bibitem{BiluParent11}
+Yu. Bilu and P. Parent, \emph{Serre's uniformity problem in the split Cartan case}, Ann. of Math. (2) \textbf{173} (2011), no.~1,
+569--584.
+\bibitem{BHRD13}
+J. N. Bray, D. F. Holt, and C. M. Roney-Dougal, \emph{The maximal subgroups of the low-dimensional finite classical groups}, London
+Math. Soc. Lecture Note Ser. \textbf{407}, Cambridge Univ. Press, Cambridge, 2013.
 \bibitem{BrinonConrad}
-O. Brinon and B. Conrad, \emph{CMI Summer School Notes on $p$-adic Hodge
-Theory}, preliminary version, 2009.
-\bibitem{BHRD13} J. N. Bray, D. F. Holt and C. M. Roney-Dougal, \emph{The maximal subgroups of the low-dimensional finite classical
-groups}, London Math. Soc. Lecture Note Ser. 407, Cambridge Univ. Press, Cambridge, 2013.
-\bibitem{Steinberg60} R. Steinberg, Automorphisms of finite linear groups, Canad. J. Math. 12 (1960), 606--615.
-\bibitem{GhateParent}
-E. Ghate and P. Parent, \emph{On uniform large Galois images for
-modular abelian varieties}, arXiv:1109.6676v1, 2011.
+O. Brinon and B. Conrad, \emph{CMI Summer School Notes on $p$-adic Hodge Theory}, preliminary version, 2009.
+\bibitem{Dieulefait02}
+L. V. Dieulefait, \emph{Explicit determination of the images of the Galois representations attached to abelian surfaces with
+$\End(A)=\Z$}, Experiment. Math. \textbf{11} (2002), no.~4, 503--512; arXiv:math/0110340.
 \bibitem{Faber}
-X. Faber, \emph{Finite $p$-irregular subgroups of
-$\mathrm{PGL}_2(k)$}, arXiv:1112.1999v4, 2024.
-\bibitem{SGA7} A. Grothendieck, Mod\`eles de N\'eron et monodromie, SGA 7 I, Expos\'e IX, Lecture Notes in Math. 288, Springer, 1972.
+X. Faber, \emph{Finite $p$-irregular subgroups of $\mathrm{PGL}_2(k)$}, La Matematica \textbf{2} (2023), 479--522; updated
+arXiv:1112.1999v4, 2024.
+\bibitem{GhateParent}
+E. Ghate and P. Parent, \emph{On uniform large Galois images for modular abelian varieties}, Bull. London Math. Soc. \textbf{44}
+(2012), no.~6, 1169--1181; arXiv:1109.6676v1.
+\bibitem{Goel104}
+D. Goel, \emph{Weak Bombieri--Lang implies Coleman's endomorphism conjecture in every dimension}, preprint (2026), Hexagon
+2612.01578v1, \href{https://doi.org/10.5281/zenodo.25142581}{doi:10.5281/zenodo.25142581}
+\bibitem{SGA7}
+A. Grothendieck, \emph{Mod\`eles de N\'eron et monodromie}, in \emph{Groupes de monodromie en g\'eom\'etrie alg\'ebrique (SGA 7 I)},
+Expos\'e IX, Lecture Notes in Math. \textbf{288}, Springer, Berlin, 1972, pp.~313--523.
+\bibitem{Gunton}
+C. Gunton, \emph{Semistable abelian varieties and maximal torsion $1$-crystalline submodules}, J. Th\'eor. Nombres Bordeaux
+\textbf{33} (2021), no.~1, 39--81.
+\bibitem{LiuLimit}
+T. Liu, \emph{Torsion $p$-adic Galois representations and a conjecture of Fontaine}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{40}
+(2007), 633--674; see also the errata in \cite{LiuKisin}.
+\bibitem{LiuKisin}
+T. Liu, \emph{A note on lattices in semi-stable representations}, Math. Ann. \textbf{346} (2010), 117--138; numbering and pages
+refer to the author's revised manuscript, available at \url{https://www.math.purdue.edu/~tongliu/pub/latticesnew2.pdf}
+\bibitem{Lombardo16}
+D. Lombardo, \emph{Explicit surjectivity of Galois representations for abelian surfaces and $\GL_2$-varieties}, J. Algebra
+\textbf{460} (2016), 26--59; arXiv:1411.1703.
+\bibitem{LombardoVerzobio}
+D. Lombardo and M. Verzobio, \emph{On the local-global principle for isogenies of abelian surfaces}, Selecta Math. (N.S.)
+\textbf{30} (2024), Paper No.~18; arXiv:2206.15240.
+\bibitem{MasserWustholz93}
+D. Masser and G. W\"ustholz, \emph{Galois properties of division fields of elliptic curves}, Bull. London Math. Soc. \textbf{25}
+(1993), no.~3, 247--254.
+\bibitem{Mazur77}
+B. Mazur, \emph{Rational points on modular curves}, in \emph{Modular Functions of One Variable V} (Bonn, 1976), Lecture Notes in
+Math. \textbf{601}, Springer, Berlin, 1977, pp.~107--148.
+\bibitem{Mazur78}
+B. Mazur, \emph{Rational isogenies of prime degree}, Invent. Math. \textbf{44} (1978), no.~2, 129--162.
+\bibitem{Mitchell}
+H. H. Mitchell, \emph{The subgroups of the quaternary abelian linear group}, Trans. Amer. Math. Soc. \textbf{15} (1914), no.~4,
+379--396.
+\bibitem{OpenAIVojta}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, preprint, December 11, 2026, available at
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+\bibitem{Remond}
+G. R\'emond, \emph{Conjectures uniformes sur les vari\'et\'es ab\'eliennes}, Q. J. Math. \textbf{69} (2018), no.~2, 459--486.
+\bibitem{Serre72}
+J.-P. Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent. Math. \textbf{15} (1972),
+259--331.
+\bibitem{Serre86}
+J.-P. Serre, \emph{R\'esum\'e des cours de 1985--1986}, Annuaire du Coll\`ege de France (1986), 95--99; reprinted in \emph{\OE uvres},
+Vol.~IV, Springer, Berlin, 2000.
+\bibitem{SilverbergZarhin}
+A. Silverberg and Yu. G. Zarhin, \emph{Semistable reduction and torsion subgroups of abelian varieties}, Ann. Inst. Fourier
+(Grenoble) \textbf{45} (1995), 403--420.
+\bibitem{Steinberg60}
+R. Steinberg, \emph{Automorphisms of finite linear groups}, Canad. J. Math. \textbf{12} (1960), 606--615.
+\bibitem{Turcas}
+G. C. \c{T}urca\c{s}, \emph{On Serre's uniformity question and the Bombieri--Lang conjecture}, arXiv:2612.13015, 2026.
 \end{thebibliography}
+
 \end{document}

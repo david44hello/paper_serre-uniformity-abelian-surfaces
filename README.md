@@ -1,41 +1,37 @@
-# Serre's Uniformity Question for Abelian Surfaces
+# Serre's (1972) Uniformity Question Solved for Abelian Surfaces
 
-**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v4` (December 21, 2026, 22:42 UTC; Lean 4 scope wording updated, mathematics and Lean source unchanged since `v2`/`v3`; first version December 18, 2026, 10:20 UTC)  
-**Preprint:** [Zenodo (`v4`): 10.5281/zenodo.25453251](https://doi.org/10.5281/zenodo.25453251) · [Zenodo (`v3`): 10.5281/zenodo.25388261](https://doi.org/10.5281/zenodo.25388261) · [Zenodo (`v2`): 10.5281/zenodo.25379346](https://doi.org/10.5281/zenodo.25379346) · [Zenodo (`v1`): 10.5281/zenodo.25377722](https://doi.org/10.5281/zenodo.25377722) · [Latest version (Zenodo): 10.5281/zenodo.25377721](https://doi.org/10.5281/zenodo.25377721)  
-**GitHub release tag:** [`v4`](https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v4) · **Cryptographic timestamp proofs:** [`timestamps/` on `main`](https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/main/timestamps)
-
-[Read the `v4` paper](paper/serre_uniformity_abelian_surfaces_v4.pdf) · [`v4` LaTeX source](paper/serre_uniformity_abelian_surfaces_v4.tex)
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v5` (2026-12-26)  
+**Permanent record:** https://mathpreprints.org/MZHJH.ADLAT  
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25643917  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25377721  
+**Hexagon Math:** https://hexagonmath.org/2612.04096
 
 ## Abstract
 
-For every d ≥ 1 we prove that there is a constant B(d) such that, for every number field K of degree at most d and every abelian surface A/K whose geometric endomorphism ring is ℤ, the image of the mod-ℓ Galois representation of A contains Sp₄(𝔽_ℓ) for every prime ℓ > B(d); over ℚ it is all of GSp₄(𝔽_ℓ). This answers in dimension two the analogue of Serre's 1972 uniformity question for elliptic curves. We also bound the adelic index uniformly, for any fixed number of pairwise geometrically non-isogenous such surfaces, and we answer a question of Ghate and Parent on uniformly large images for abelian varieties of GL₂-type. The case of an image in the normalizer of the principal symmetric-cube subgroup is invisible to isogeny methods. We exclude it unconditionally and explicitly, for every abelian surface over a field of degree at most d and every ℓ > 1 + 2d·|GL₄(𝔽₃)|, by an integral Breuil–Kisin argument: a Frobenius normalizing a principal 𝔰𝔩₂ would have elementary divisors in arithmetic progression, which the Hodge type of an abelian surface forbids. The remaining cases follow from height-free bounds for minimal isogeny degrees, which we obtain from Rémond's work, the deduction of Coleman's endomorphism conjecture from the weak Bombieri–Lang conjecture, and the recent proof of the latter.
+For every d ≥ 1 we prove that there is a constant B(d) such that, for every number field K of degree at most d and every abelian surface A/K with End_{K̄}(A) = ℤ, the mod-ℓ Galois image of A contains Sp₄(𝔽_ℓ) for every prime ℓ > B(d); over ℚ it equals GSp₄(𝔽_ℓ). This settles in dimension two the analogue of Serre's 1972 uniformity question for elliptic curves. We also bound uniformly the index of the adelic Galois image inside the integral similitude group with common multiplier for any fixed number of pairwise geometrically non-isogenous such surfaces, and in any bounded dimension we obtain uniformly large projective images (⊇ PSL₂(𝔽_p)) for simple non-CM abelian varieties whose K-endomorphism algebra is a number field of degree dim A, answering a question of Ghate and Parent over ℚ. The normalizer of the principal symmetric-cube subgroup is invisible to isogeny methods; we exclude it unconditionally and explicitly, for every abelian surface over a number field of degree at most d and every ℓ > 1 + 2d |GL₄(𝔽₃)|, by showing that a Breuil–Kisin Frobenius normalizing a principal sl₂ would have elementary-divisor exponents in arithmetic progression, which the Hodge type forbids. The remaining cases follow from height-free minimal isogeny bounds obtained via Rémond's theorem, Coleman's endomorphism conjecture, and the recent proof of the weak Bombieri–Lang conjecture.
 
-## Lean 4 Verification Scope
+## Contents
 
-Lean 4 source: https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/v4/lean (checked with `lake comparator` using `nanoda 0.4.32`). 21 of 28 checked statements (algebraic, matrix, group-theoretic, and numerical steps: steps of Lemmas 2.7, 3.2, 4.3, 4.4, and 7.1, Corollary 4.5, the algebraic core and projector-transport obstruction of Theorem 4.1, and a consistency witness) are proved unconditionally, and 7 (two formulations of Theorem 4.1 from Lemma 4.3's matrices, the Section 5 deduction of Theorem A, the deduction of Corollary A′, the degree counts of Lemmas 3.1–3.2, and the commutant step of Lemma 7.1) are proved from unformalized results of this paper (the matrix data of Lemma 4.3, the conclusions of Lemma 2.7, Proposition 3.3, Corollary 4.5, and Theorem A, and the graph-injectivity premise of Lemma 7.1), surjectivity of the cyclotomic multiplier, and the degree inequality of Corollary 2.4 (from Rémond [8]) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Abelian varieties, Galois representations, Breuil–Kisin modules, and Theorems A, B, and C and Corollary A′ as stated are not formalized.
+- `paper/serre_uniformity_abelian_surfaces.pdf`: the paper (v5, 21 pages).
+- `paper/serre_uniformity_abelian_surfaces.tex`: its LaTeX source.
+- `paper/figures/fig1_height_vs_prime.pdf, paper/figures/fig2_dimension_degree_map.pdf, paper/figures/fig3_smith_exponents.pdf`: the figures.
+- `lean/` and `comparator/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
 
-## Repository Contents
-
-| Path | Description |
-| --- | --- |
-| `paper/serre_uniformity_abelian_surfaces_v4.pdf` | Frozen `v4` manuscript PDF (16 pages; MD5 `ed7e7e38641ebcb3cce4d384fa4e8407`) |
-| `paper/serre_uniformity_abelian_surfaces_v4.tex` | Public LaTeX source for `v4` (MD5 `e1313853d721522290c67c15db52c96c`) |
-| `lean/` | Lean 4 (`v4.35.0`) formalization (`21` unconditional + `7` from explicit hypotheses = `28` checked declarations, `0` custom axioms; unchanged since `v2`) |
-| `comparator/` | Sandboxed `lake comparator` challenge (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`; unchanged since `v2`) |
-| `SHA256SUMS` | SHA-256 checksums for the `v4` release files |
+Earlier versions remain available at their tags.
 
 ## License
 
-- **Manuscript and LaTeX source (`paper/`):** Copyright (C) Dave Goel 2026–present. All rights reserved.
-- **Lean 4 formalization (`lean/`, `comparator/`):** Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v4`** — [`timestamps/v4/TIMESTAMP_PROOF.md`](timestamps/v4/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v4/SHA256SUMS.txt`](timestamps/v4/SHA256SUMS.txt) (42 files: PDF, TeX source, source archive, lean/, comparator/) | RFC 3161 (DigiCert): `2026-12-21 23:23:14 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981112** (`2026-12-21 23:57:20 UTC`)
+- **`v4`** — [`timestamps/v4/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/blob/main/timestamps/v4/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v4/SHA256SUMS.txt`](https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/blob/main/timestamps/v4/SHA256SUMS.txt) (42 files: PDF, TeX source, source archive, lean/, comparator/) | RFC 3161 (DigiCert): `2026-12-21 23:23:14 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981112** (`2026-12-21 23:57:20 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
