@@ -1,9 +1,9 @@
 # Serre's (1972) Uniformity Question Solved for Abelian Surfaces
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v5` (2026-12-26)  
+**Version:** `v6` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/MZHJH.ADLAT  
-**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25643917  
+**Preprint (Zenodo, v6):** https://doi.org/10.5281/zenodo.25670523  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25377721  
 **Hexagon Math:** https://hexagonmath.org/2612.04096
 
@@ -11,11 +11,15 @@
 
 For every d ≥ 1 we prove that there is a constant B(d) such that, for every number field K of degree at most d and every abelian surface A/K with End_{K̄}(A) = ℤ, the mod-ℓ Galois image of A contains Sp₄(𝔽_ℓ) for every prime ℓ > B(d); over ℚ it equals GSp₄(𝔽_ℓ). This settles in dimension two the analogue of Serre's 1972 uniformity question for elliptic curves. We also bound uniformly the index of the adelic Galois image inside the integral similitude group with common multiplier for any fixed number of pairwise geometrically non-isogenous such surfaces, and in any bounded dimension we obtain uniformly large projective images (⊇ PSL₂(𝔽_p)) for simple non-CM abelian varieties whose K-endomorphism algebra is a number field of degree dim A, answering a question of Ghate and Parent over ℚ. The normalizer of the principal symmetric-cube subgroup is invisible to isogeny methods; we exclude it unconditionally and explicitly, for every abelian surface over a number field of degree at most d and every ℓ > 1 + 2d |GL₄(𝔽₃)|, by showing that a Breuil–Kisin Frobenius normalizing a principal sl₂ would have elementary-divisor exponents in arithmetic progression, which the Hodge type forbids. The remaining cases follow from height-free minimal isogeny bounds obtained via Rémond's theorem, Coleman's endomorphism conjecture, and the recent proof of the weak Bombieri–Lang conjecture.
 
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_serre-uniformity-abelian-surfaces/tree/main/lean
+
 ## Contents
 
-- `paper/serre_uniformity_abelian_surfaces.pdf`: the paper (v5, 21 pages).
-- `paper/serre_uniformity_abelian_surfaces.tex`: its LaTeX source.
-- `paper/figures/fig1_height_vs_prime.pdf, paper/figures/fig2_dimension_degree_map.pdf, paper/figures/fig3_smith_exponents.pdf`: the figures.
+- `paper/serre_uniformity_abelian_surfaces_v6.pdf`: the paper (v6, 21 pages).
+- `paper/serre_uniformity_abelian_surfaces_v6.tex`: its LaTeX source.
+- `paper/fig1_height_vs_prime.pdf, paper/fig2_dimension_degree_map.pdf, paper/fig3_smith_exponents.pdf`: the figures.
 - `lean/` and `comparator/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
